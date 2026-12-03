@@ -1,0 +1,153 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class PlayerBehaviors : MonoBehaviour
+{
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    private Rigidbody2D player_rb;
+
+    [SerializeField]
+    private float MovementSpeed;
+    private float BaseMovementSpeed;
+
+
+    public int health;   //Current health
+    public int maxhealth;//Max amount of health for health, so health can heal and max health can change
+    public int armor;    //Current armor health
+    public int maxarmor; //Max amount of health for armor, so armor can heal and max armor can change
+    public float stamina;
+    public int maxstamina;
+    SpriteRenderer playersprite;
+    public Transform respawnPoint;
+
+    public TMP_Text LivesDisp;
+    public TMP_Text HealthDisp;
+    public TMP_Text StaminaDisp;
+    public Vector2 facingdir;
+    private float StaminaRegen = 10f;
+    private float countdown;
+    private bool validMove;
+    private bool playerisDead;
+    private float deathTimer = 5.0f;
+    public GameObject InventoryMenuPrefab;
+    private GameObject InventoryMenuActive;
+
+    public int lives;  //Current number of lives
+    public int maxlives = 5;  //Max number of lives, do not want to change this as to make sure displays work fine
+    void Start()
+    {
+        lives = 3;
+        health = 100;
+        maxhealth = 100;
+        armor = 0; //Player should not spawn with armor
+        maxarmor = 0;
+        stamina = 100;
+        maxstamina = 100;
+        playersprite = GetComponent<SpriteRenderer>();
+        player_rb = GetComponent<Rigidbody2D>();
+        BaseMovementSpeed = 5;
+        MovementSpeed = BaseMovementSpeed;
+        countdown = 1f;
+        validMove = true;
+        playerisDead = false;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        MovePlayer();
+        HealthDisp.text = health.ToString("F0");
+        StaminaDisp.text = stamina.ToString("F0");
+        LivesDisp.text = lives.ToString("F0");
+        if (Input.GetKeyDown(KeyCode.M))
+        {
+            if (InventoryMenuActive == null)
+            {
+                InventoryMenuActive = Instantiate(InventoryMenuPrefab);
+            }
+            else
+            {
+                InventoryMenuActive.SetActive(!InventoryMenuActive.activeSelf);
+            }
+        }
+    }
+    void MovePlayer()
+    {
+        float inputHorizontal = Input.GetAxisRaw("Horizontal");
+        float inputVertical = Input.GetAxisRaw("Vertical");
+        if (Input.GetKey(KeyCode.LeftShift) && inputHorizontal != 0 && stamina > 0 || Input.GetKey(KeyCode.RightShift) && inputHorizontal != 0 && stamina > 0)
+        {
+            MovementSpeed = BaseMovementSpeed * 1.3f;
+            stamina -= 0.2f;
+        }
+        else
+        {
+            MovementSpeed = BaseMovementSpeed;
+        }
+        flipPlayerSprite(inputHorizontal);
+        player_rb.linearVelocity = new Vector2(inputHorizontal * MovementSpeed, inputVertical * MovementSpeed);
+        if (inputHorizontal != 0 || inputVertical!=0)   //Player not moving, reset countdown
+        {
+            countdown = 1f;
+            facingdir= new Vector2(inputHorizontal, inputVertical).normalized;
+        }
+
+        if (inputHorizontal == 0 || stamina < maxstamina)      //Regen Stamina if Stamina!=Max and player not moving
+        {
+            if (countdown > 0)
+            {
+                countdown -= Time.deltaTime;
+            }
+            if (countdown <= 0)
+            {
+                stamina += StaminaRegen * Time.deltaTime;
+                stamina = Mathf.Clamp(stamina, 0f, maxstamina);
+            }
+        }
+    }
+    private void flipPlayerSprite(float input)
+    {
+        //this function will help the player face the direction they are moving
+        if (input > 0)
+        {
+            transform.eulerAngles = new Vector3(0, 0, 0);       //if we get around to making individual direction sprites we will change this to an animation bool
+        }
+        else if (input < 0)
+        {
+            transform.eulerAngles = new Vector3(0, 180, 0);
+        }
+    }
+ 
+    private void Die()
+    {
+        //Player has reached 0 health, reset conditions or handle actual death
+        if (lives==0)
+        {
+            //Move Player to GameOver Screen
+            SceneManager.LoadScene("GameOver");
+        }
+        else
+        {
+            //Player has died but still has backup lives, respawn to checkpoint and remove lives
+            lives--;
+            validMove = false;
+            playerisDead = true;
+            if (deathTimer > 0)
+            {
+                deathTimer -= Time.deltaTime;
+            }
+            else
+            {
+                gameObject.transform.position = respawnPoint.position;
+                player_rb.position = respawnPoint.position;
+                health = 100;
+                validMove = true;
+                playerisDead = false;
+                deathTimer = 5.0f;
+
+            }
+        }
+    }
+}

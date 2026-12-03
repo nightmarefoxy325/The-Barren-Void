@@ -8,5 +8,17 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/GameScene.unity
+    guid: fc332eaa03a3f694eb03be1e3e18557a
+  - enabled: 1
+    path: Assets/Scenes/CreditsScene.unity
+    guid: 258770cdd81f0fa46907751d6df424e1
+  - enabled: 1
+    path: Assets/Scenes/Inventory.unity
+    guid: b6e82c904bd35ca499799687914d22ae
+  - enabled: 1
+    path: Assets/Scenes/GameOver.unity
+    guid: 24e4f2881d2823649b1d2a5488ce7ebe
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

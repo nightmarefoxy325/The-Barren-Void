@@ -1,7 +1,8 @@
 using System.Runtime.CompilerServices;
+using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Windows;
 using UnityEngine.AI;
+using UnityEngine.Windows;
 public class EnemyBehavior : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -15,8 +16,8 @@ public class EnemyBehavior : MonoBehaviour
     PointsBehavior points;
     public Transform Player; //So enemy can target player
     Rigidbody2D rb;
-    private NavMeshAgent agent;
-
+    private PlayerBehaviors playerscript;
+    private float cd;
 
 
     void Start()
@@ -24,17 +25,11 @@ public class EnemyBehavior : MonoBehaviour
         points = FindAnyObjectByType<PointsBehavior>();
         rb = GetComponent<Rigidbody2D>();
         GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+        playerscript= GameObject.FindAnyObjectByType<PlayerBehaviors>();
         if (playerObj != null)
         {
             Player = playerObj.transform;
         }
-    }
-
-    void Awake()
-    {
-        agent = GetComponent<NavMeshAgent>();
-        agent.updateRotation = false;
-        agent.updateUpAxis = false;
     }
 
     // Update is called once per frame
@@ -44,10 +39,9 @@ public class EnemyBehavior : MonoBehaviour
         {
             Die();
         }
-        if (Player != null && agent.isOnNavMesh)
+        if (Player!=null)
         {
-            agent.SetDestination(Player.position);
-            flipEnemySprite(agent.velocity.x);
+            TargetPlayer();
         }
     }
     public void SpawnEnemy(int id)
@@ -98,10 +92,6 @@ public class EnemyBehavior : MonoBehaviour
             attackRate = 1.3f;
             EnemySprite.color = Color.orange;
         }
-        if(agent != null)
-        {
-            agent.speed = MoveSpeed;
-        }
     }
     private void flipEnemySprite(float x)
     {
@@ -114,10 +104,36 @@ public class EnemyBehavior : MonoBehaviour
             transform.eulerAngles = new Vector3(0, 180, 0);
         }
     }
+    private void TargetPlayer()
+    {
+        Vector2 Target = Player.transform.position;
+        Vector2 moveTarget = Vector2.MoveTowards(rb.position, Target, MoveSpeed * Time.fixedDeltaTime);
+        float moveDirectionX = Target.x - rb.position.x;
+        flipEnemySprite(moveDirectionX);
+        rb.MovePosition(moveTarget);
+    }
     private void Die()
     {
         points.points += PointsOnKill;
         Destroy(gameObject);
+    }
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            if (cd > 0)
+            {
+                cd -= Time.fixedDeltaTime;
+                return;
+            }
+
+            Debug.Log("Player Has been Hit!");
+            if (playerscript != null)
+            {
+                playerscript.health -= damage;
+            }
+            cd = attackRate;
+        }
     }
 
     private void SpawnEnemyScript()

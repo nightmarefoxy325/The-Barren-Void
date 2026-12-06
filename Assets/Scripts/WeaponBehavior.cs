@@ -127,9 +127,12 @@ public class WeaponBehavior : MonoBehaviour
 
         ContactFilter2D search = new ContactFilter2D();
         search.useTriggers = true;
-
-        Collider2D hitbox = SwordHitBox.GetComponent<Collider2D>();
-        Physics2D.OverlapCollider(hitbox, search, allHits);
+        if (SwordHitBox != null)
+        { 
+            Collider2D hitbox = SwordHitBox.GetComponent<Collider2D>();
+            Physics2D.OverlapCollider(hitbox, search, allHits);
+        }
+        
 
         foreach (Collider2D hits in allHits)
         {

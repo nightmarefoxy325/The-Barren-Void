@@ -6,6 +6,10 @@ TagManager:
   tags:
   - Sword
   - Shop
+  - EnemySpawn
+  - Enemy
+  - SafeZone
+  - Wall
   layers:
   - Default
   - TransparentFX
@@ -17,7 +21,7 @@ TagManager:
   - Enemy
   - Wall
   - Player
-  - 
+  - SafeWall
   - 
   - 
   - 

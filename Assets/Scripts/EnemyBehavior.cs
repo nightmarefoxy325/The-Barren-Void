@@ -6,13 +6,13 @@ using UnityEngine.Windows;
 public class EnemyBehavior : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    private int MoveSpeed;
+    private float MoveSpeed;
     private int health;
     private int damage;
     private int PointsOnKill;
     private float attackRate;
 
-    public SpriteRenderer EnemySprite;
+    private SpriteRenderer EnemySprite;
     PointsBehavior points;
     public Transform Player; //So enemy can target player
     Rigidbody2D rb;
@@ -26,6 +26,8 @@ public class EnemyBehavior : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
         playerscript= GameObject.FindAnyObjectByType<PlayerBehaviors>();
+        
+        //Testing
         if (playerObj != null)
         {
             Player = playerObj.transform;
@@ -39,21 +41,27 @@ public class EnemyBehavior : MonoBehaviour
         {
             Die();
         }
-        if (Player!=null)
+        if (Player!=null && playerscript.inSafeZone==false)
         {
             TargetPlayer();
+        }
+        else if (playerscript.inSafeZone==true)
+        {
+
         }
     }
     public void SpawnEnemy(int id)
     {
+        EnemySprite = GetComponent<SpriteRenderer>();
         if (id==1)
         {
             //Basic enemy
             damage = 20;
-            MoveSpeed = 30;
+            MoveSpeed = 5.2f;
             PointsOnKill = 300;
             health = 100;
             attackRate = 1.2F;
+            
             EnemySprite.color = Color.red;
         }
         else if (id==2)

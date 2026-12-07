@@ -35,6 +35,7 @@ public class PlayerBehaviors : MonoBehaviour
     public GameObject InventoryMenuPrefab;
     private GameObject InventoryMenuActive;
     public GameObject WeaponShopMenu;
+    public bool inSafeZone;
 
     public int lives;  //Current number of lives
     public int maxlives = 5;  //Max number of lives, do not want to change this as to make sure displays work fine
@@ -79,6 +80,11 @@ public class PlayerBehaviors : MonoBehaviour
             {
                 InventoryMenuActive.SetActive(!InventoryMenuActive.activeSelf);
             }
+        }
+        if (health<=0)
+        {
+            LivesDisp.text = 0.ToString("F0");
+            Die();
         }
     }
     void MovePlayer()
@@ -175,6 +181,20 @@ public class PlayerBehaviors : MonoBehaviour
                 deathTimer = 5.0f;
 
             }
+        }
+    }
+    private void OnTriggerStay2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("SafeZone"))
+        {
+            inSafeZone = true;
+        }
+    }
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("SafeZone"))
+        {
+            inSafeZone = false;
         }
     }
 }

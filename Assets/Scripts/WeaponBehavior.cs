@@ -48,7 +48,7 @@ public class WeaponBehavior : MonoBehaviour
     public weaponfunctions[] weapons;
     public int curindex = 0; //Which weapon is selected;
     private SpriteRenderer playerSprite;
-    private GameObject SwordHitBox;
+    //private GameObject SwordHitBox;
     private float cooldownTimer = 0f;
     PointsBehavior points;
     public GameObject Bullet;
@@ -60,9 +60,9 @@ public class WeaponBehavior : MonoBehaviour
         ReferencePosition= GameObject.FindGameObjectWithTag("Player");
         playerSprite = player.GetComponent<SpriteRenderer>();
         points = FindFirstObjectByType<PointsBehavior>();
-        SwordHitBox = GameObject.FindGameObjectWithTag("Sword");
+        //SwordHitBox = GameObject.FindGameObjectWithTag("Sword");
         weapons = new weaponfunctions[6];
-        AddWeapon("Sword", true, false, 0.9f, 30f, 0, "Melee");
+        //AddWeapon("Sword", true, false, 0.9f, 30f, 0, "Melee");
         AddWeapon("Pistol", true, true, 1.2f, 40f, 10, "Bullet");
         playerscript = player.GetComponent<PlayerBehaviors>();
         curindex = 0;
@@ -75,7 +75,7 @@ public class WeaponBehavior : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        UpdateSwordPosition();
+        //UpdateSwordPosition();
         if (Input.GetKeyDown(KeyCode.E))
         {
             SwitchWeapon();
@@ -92,7 +92,7 @@ public class WeaponBehavior : MonoBehaviour
             {
                 if (Input.GetMouseButtonDown(0))
                 {
-                    SwingSword();
+                    //SwingSword();
                     cooldownTimer = current.FireRate;
                     playerSprite.color = Color.red;
 
@@ -120,42 +120,42 @@ public class WeaponBehavior : MonoBehaviour
             }
         }
     }
-    public List<GameObject> GetTaggedObjectsInHitbox(string targetTag) //I want to pass a list of enemies that will be hit
-    {
-        List<Collider2D> allHits = new List<Collider2D>();
-        List<GameObject> matchingObjects = new List<GameObject>();
+    //public List<GameObject> GetTaggedObjectsInHitbox(string targetTag) //I want to pass a list of enemies that will be hit
+    //{
+    //    List<Collider2D> allHits = new List<Collider2D>();
+    //    List<GameObject> matchingObjects = new List<GameObject>();
 
-        ContactFilter2D search = new ContactFilter2D();
-        search.useTriggers = true;
-        if (SwordHitBox != null)
-        { 
-            Collider2D hitbox = SwordHitBox.GetComponent<Collider2D>();
-            Physics2D.OverlapCollider(hitbox, search, allHits);
-        }
+    //    ContactFilter2D search = new ContactFilter2D();
+    //    search.useTriggers = true;
+    //    if (SwordHitBox != null)
+    //    { 
+    //        Collider2D hitbox = SwordHitBox.GetComponent<Collider2D>();
+    //        Physics2D.OverlapCollider(hitbox, search, allHits);
+    //    }
         
 
-        foreach (Collider2D hits in allHits)
-        {
-            if (hits.gameObject != this.gameObject && !hits.CompareTag("Player") && hits.CompareTag(targetTag))
-            {
-                if (!matchingObjects.Contains(hits.gameObject))
-                {
-                    matchingObjects.Add(hits.gameObject);
-                }
-            }
-        }
+    //    foreach (Collider2D hits in allHits)
+    //    {
+    //        if (hits.gameObject != this.gameObject && !hits.CompareTag("Player") && hits.CompareTag(targetTag))
+    //        {
+    //            if (!matchingObjects.Contains(hits.gameObject))
+    //            {
+    //                matchingObjects.Add(hits.gameObject);
+    //            }
+    //        }
+    //    }
 
-        return matchingObjects;
-    }
-    void SwingSword()
-    {
-        List<GameObject> hitEnemies = GetTaggedObjectsInHitbox("Enemy");
-        foreach (GameObject enemies in hitEnemies)
-        {
-            //HANDLE DAMAGE FOR HIT MELEE ZOMBIES IN HERE, NO SCRIPT EXISTS YET SO IT WILL CREATE NULL CRASH
-            //USE WEAPON[CURINDEX].DAMAGE AS THE UPDATE KEEPS TRACK OF WHICH WEAPON IS BEING USED
-        }
-    }
+    //    return matchingObjects;
+    //}
+    //void SwingSword()
+    //{
+    //    List<GameObject> hitEnemies = GetTaggedObjectsInHitbox("Enemy");
+    //    foreach (GameObject enemies in hitEnemies)
+    //    {
+    //        //HANDLE DAMAGE FOR HIT MELEE ZOMBIES IN HERE, NO SCRIPT EXISTS YET SO IT WILL CREATE NULL CRASH
+    //        //USE WEAPON[CURINDEX].DAMAGE AS THE UPDATE KEEPS TRACK OF WHICH WEAPON IS BEING USED
+    //    }
+    //}
     public void AddWeapon(string wName, bool isavail, bool isGun, float timer, float damage, float speed, string GunType)
     {
         weapons[curindex] = new weaponfunctions(wName, isGun, timer, damage, speed, GunType);
@@ -182,19 +182,19 @@ public class WeaponBehavior : MonoBehaviour
             }
         }
     }
-    private void UpdateSwordPosition()
-    {
-        Vector2 dir = playerscript.facingdir;
-        if (dir == Vector2.zero) 
-        {
-            dir = Vector2.right;
-        }
-        Vector2 localDir = player.transform.InverseTransformDirection(dir);
-        float swordDistance = 1.0f;
-        SwordHitBox.transform.localPosition = localDir * swordDistance;
-        float angle = Mathf.Atan2(localDir.y, localDir.x) * Mathf.Rad2Deg;
-        SwordHitBox.transform.localRotation = Quaternion.Euler(0f, 0f, angle);
-    }
+    //private void UpdateSwordPosition()
+    //{
+    //    Vector2 dir = playerscript.facingdir;
+    //    if (dir == Vector2.zero) 
+    //    {
+    //        dir = Vector2.right;
+    //    }
+    //    Vector2 localDir = player.transform.InverseTransformDirection(dir);
+    //    float swordDistance = 1.0f;
+    //    SwordHitBox.transform.localPosition = localDir * swordDistance;
+    //    float angle = Mathf.Atan2(localDir.y, localDir.x) * Mathf.Rad2Deg;
+    //    SwordHitBox.transform.localRotation = Quaternion.Euler(0f, 0f, angle);
+    //}
     void SwitchWeapon()
     {
         for (int i = 1; i <= weapons.Length; i++)

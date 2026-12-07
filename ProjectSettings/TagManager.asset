@@ -5,17 +5,18 @@ TagManager:
   serializedVersion: 3
   tags:
   - Sword
+  - Shop
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Sword
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
+  - Shop
+  - Enemy
+  - Wall
+  - Player
   - 
   - 
   - 

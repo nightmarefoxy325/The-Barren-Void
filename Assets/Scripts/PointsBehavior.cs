@@ -5,6 +5,7 @@ public class PointsBehavior : MonoBehaviour
 {
     public int points = 0;
     public TMP_Text pointsdisp;
+    
     void Start()
     {
         pointsdisp.text = 0.ToString("F0");

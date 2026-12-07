@@ -3914,27 +3914,47 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuScene
   itemslots:
-  - {fileID: 8480559243822364150}
-  - {fileID: 5969120114863869833}
-  - {fileID: 3211565139314635419}
-  - {fileID: 3942124560973996930}
-  - {fileID: 474386048425504319}
-  - {fileID: 8695138883106709549}
-  - {fileID: 5079645982747645934}
-  - {fileID: 6619085818166442488}
-  - {fileID: 6566124591567014316}
-  - {fileID: 905456405039978601}
-  - {fileID: 4515092356409662535}
-  - {fileID: 1543456117091952939}
+  - btn: {fileID: 8480559243822364150}
+    hasbeenused: 0
+  - btn: {fileID: 5969120114863869833}
+    hasbeenused: 0
+  - btn: {fileID: 3211565139314635419}
+    hasbeenused: 0
+  - btn: {fileID: 3942124560973996930}
+    hasbeenused: 0
+  - btn: {fileID: 474386048425504319}
+    hasbeenused: 0
+  - btn: {fileID: 8695138883106709549}
+    hasbeenused: 0
+  - btn: {fileID: 5079645982747645934}
+    hasbeenused: 0
+  - btn: {fileID: 6619085818166442488}
+    hasbeenused: 0
+  - btn: {fileID: 6566124591567014316}
+    hasbeenused: 0
+  - btn: {fileID: 905456405039978601}
+    hasbeenused: 0
+  - btn: {fileID: 4515092356409662535}
+    hasbeenused: 0
+  - btn: {fileID: 1543456117091952939}
+    hasbeenused: 0
   weaponslots:
-  - {fileID: 1365405224622497633}
-  - {fileID: 8327924879164724188}
-  - {fileID: 1537135016673912285}
-  - {fileID: 1363079016342872499}
-  - {fileID: 778985611754021476}
-  - {fileID: 528513895471330854}
+  - btn: {fileID: 1365405224622497633}
+    hasbeenused: 0
+  - btn: {fileID: 8327924879164724188}
+    hasbeenused: 0
+  - btn: {fileID: 1537135016673912285}
+    hasbeenused: 0
+  - btn: {fileID: 1363079016342872499}
+    hasbeenused: 0
+  - btn: {fileID: 778985611754021476}
+    hasbeenused: 0
+  - btn: {fileID: 528513895471330854}
+    hasbeenused: 0
   menu: {fileID: 0}
   sceneloaded: 1
+  istaken: 0
+  ItemType: 
 --- !u!1 &8189363412201026977
 GameObject:
   m_ObjectHideFlags: 0

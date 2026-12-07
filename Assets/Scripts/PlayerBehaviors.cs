@@ -30,9 +30,11 @@ public class PlayerBehaviors : MonoBehaviour
     private float countdown;
     private bool validMove;
     private bool playerisDead;
+    public GameObject ItemShop;
     private float deathTimer = 5.0f;
     public GameObject InventoryMenuPrefab;
     private GameObject InventoryMenuActive;
+    public GameObject WeaponShopMenu;
 
     public int lives;  //Current number of lives
     public int maxlives = 5;  //Max number of lives, do not want to change this as to make sure displays work fine
@@ -52,6 +54,12 @@ public class PlayerBehaviors : MonoBehaviour
         countdown = 1f;
         validMove = true;
         playerisDead = false;
+
+        if (InventoryMenuActive == null && InventoryMenuPrefab != null)
+        {
+            InventoryMenuActive = Instantiate(InventoryMenuPrefab);
+            InventoryMenuActive.SetActive(false);
+        }
     }
 
     // Update is called once per frame
@@ -119,7 +127,26 @@ public class PlayerBehaviors : MonoBehaviour
             transform.eulerAngles = new Vector3(0, 180, 0);
         }
     }
- 
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Shop"))
+        {
+            ItemShop.SetActive(true);
+        }
+    }
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Shop"))
+        {
+            ItemShop.SetActive(false);
+            ItemsShopScript shopScript = ItemShop.GetComponent<ItemsShopScript>();
+            if (shopScript != null && shopScript.weaponshopactive != null)
+            {
+                shopScript.weaponshopactive.SetActive(false);
+            }
+        }
+    }
+
     private void Die()
     {
         //Player has reached 0 health, reset conditions or handle actual death

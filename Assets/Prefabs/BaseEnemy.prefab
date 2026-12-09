@@ -137,6 +137,7 @@ GameObject:
   - component: {fileID: 4245456318227180326}
   - component: {fileID: 3968916457522013922}
   - component: {fileID: 686495637060431465}
+  - component: {fileID: 1197504680144965391}
   m_Layer: 7
   m_Name: BaseEnemy
   m_TagString: Enemy
@@ -297,3 +298,25 @@ CapsuleCollider2D:
   m_Offset: {x: 0.08435899, y: 0}
   m_Size: {x: 0.68583524, y: 1}
   m_Direction: 0
+--- !u!95 &1197504680144965391
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6272324232388432917}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 1c429c4b558f5dd4b87afb3a60aee941, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

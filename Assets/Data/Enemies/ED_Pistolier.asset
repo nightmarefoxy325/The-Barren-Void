@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ED_Pistolier
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   enemyName: pistolAlien
-  prefab: {fileID: 0}
+  prefab: {fileID: 6272324232388432917, guid: b7185b2e3f425424e9b8906af0ee8401, type: 3}
   weaponSprite: {fileID: 0}
   spriteTint: {r: 0.4862745, g: 0.9882354, b: 0, a: 1}
   scaleMultiplier: 0.95

@@ -1,8 +1,7 @@
-using System.Runtime.CompilerServices;
-using Unity.VisualScripting;
+//Cleared unused using, adding system to invoke a static event
 using UnityEngine;
-using UnityEngine.AI;
-using UnityEngine.Windows;
+using System;
+
 public class EnemyBehavior : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -18,15 +17,27 @@ public class EnemyBehavior : MonoBehaviour
     Rigidbody2D rb;
     private PlayerBehaviors playerscript;
     private float cd;
+    // Adding Animator and Collider for the Enemy
+    private Animator animator;
+    private Collider2D enemyCollider;
+    //Bool for death check
+    private bool isDead = false;
+    //This is our event action to pass to GameManager to maintain o(1) death event
+    public static event Action OnEnemyDied;
 
-
+    private void Awake()
+    {
+        //Use awake for caching components, to prevent null references
+        rb = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
+        enemyCollider = GetComponent<Collider2D>();
+        EnemySprite = GetComponent<SpriteRenderer>();
+    }
     void Start()
     {
         points = FindAnyObjectByType<PointsBehavior>();
-        rb = GetComponent<Rigidbody2D>();
         GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
         playerscript= GameObject.FindAnyObjectByType<PlayerBehaviors>();
-        
         //Testing
         if (playerObj != null)
         {
@@ -34,72 +45,34 @@ public class EnemyBehavior : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
-    void Update()
+    // Swapped to FixedUpdate so colliders won't stutter on walls
+    void FixedUpdate()
     {
-        if (health<=0)
+        //Early null checks to kick out of the loop        
+        if(isDead || Player == null || playerscript == null)
         {
-            Die();
+            return;
         }
-        if (Player!=null && playerscript.inSafeZone==false)
+        if (!playerscript.inSafeZone)
         {
             TargetPlayer();
         }
-        else if (playerscript.inSafeZone==true)
+        else if (playerscript.inSafeZone)
         {
 
         }
     }
-    public void SpawnEnemy(int id)
+    public void Initialize(EnemyData data)
     {
-        EnemySprite = GetComponent<SpriteRenderer>();
-        if (id==1)
-        {
-            //Basic enemy
-            damage = 20;
-            MoveSpeed = 5.2f;
-            PointsOnKill = 300;
-            health = 100;
-            attackRate = 1.2F;
-            
-            EnemySprite.color = Color.red;
-        }
-        else if (id==2)
-        {
-            damage = 40;
-            MoveSpeed = 60;
-            PointsOnKill = 500;
-            health = 70;
-            attackRate = 3.0f;
-            EnemySprite.color = Color.blue;
-        }
-        else if (id==3)
-        {
-            damage = 50;
-            MoveSpeed = 40;
-            health = 300;
-            PointsOnKill = 500;
-            attackRate = 0.8f;
-            EnemySprite.color = Color.green;
-        }
-        else if (id == 4)
-        {
-            damage = 70;
-            MoveSpeed = 20;
-            health = 100;
-            PointsOnKill = 500;
-            attackRate = 1.2f;
-            EnemySprite.color = Color.yellow;
-        }
-        else if (id==5)
-        {
-            damage = 80;
-            MoveSpeed = 20;
-            health = 500;
-            PointsOnKill = 1000;
-            attackRate = 1.3f;
-            EnemySprite.color = Color.orange;
-        }
+        //Get data.vars and set to our data
+        health = data.maxHealth;
+        MoveSpeed = data.moveSpeed;
+        damage = data.damage;
+        PointsOnKill = data.pointsOnKill;
+        attackRate = data.attackRate;
+        //Change the sprite features for enemy type
+        EnemySprite.color = data.spriteTint;
+        transform.localScale = new Vector3(data.scaleMultiplier, data.scaleMultiplier, 1);
     }
     private void flipEnemySprite(float x)
     {
@@ -122,11 +95,27 @@ public class EnemyBehavior : MonoBehaviour
     }
     private void Die()
     {
-        points.points += PointsOnKill;
-        Destroy(gameObject);
+        //Activate bool, deactivate collider, set velocity to zero
+        isDead = true;
+        enemyCollider.enabled = false;
+        rb.linearVelocity = Vector2.zero;
+        //Check points
+        if(points != null)
+        {
+            points.points += PointsOnKill;
+        }
+        animator.SetTrigger("Die");
+        OnEnemyDied?.Invoke();
+        //Overload Destroy to delay for animation (about 0.5 - 0.8f) -> WILL TEST
+        Destroy(gameObject, 0.5f);
     }
     private void OnCollisionStay2D(Collision2D collision)
     {
+        //Check if dead
+        if(isDead)
+        {
+            return;
+        }
         if (collision.gameObject.CompareTag("Player"))
         {
             if (cd > 0)
@@ -138,6 +127,7 @@ public class EnemyBehavior : MonoBehaviour
             Debug.Log("Player Has been Hit!");
             if (playerscript != null)
             {
+                animator.SetTrigger("Attack");
                 playerscript.health -= damage;
             }
             cd = attackRate;
@@ -149,5 +139,29 @@ public class EnemyBehavior : MonoBehaviour
         //This will never get called I just wanted to write down how to spawn it
         //GameObject newEnemy = Instantiate(enemyprefab, position, Quaternion.identity);
         //newEnemy.GetComponent<EnemyBehavior>().SpawnEnemy(1);   For spawning id as to allow enemy to gather attributes
+
+        //{DS} - Left this fucntionfor notes, using EnemyData,
+        //       we can set the values and get them via public void Initialize(EnemyData data)
+        //       tint the sprite, and scale via scalar reference
+    }
+    //Public method for enemy to take damage for your bullet method
+    public void TakeDamage(int amount)
+    {
+        //Check if dead, subtract from health, check health for death
+        //else hit animation
+        if(isDead)
+        {
+            return;
+        }
+        health -= amount;
+        if(health <= 0)
+        {
+            Die();
+        }
+        else
+        {
+            //Animator trigger
+            animator.SetTrigger("Hit");
+        }
     }
 }

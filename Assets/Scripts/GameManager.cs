@@ -1,4 +1,4 @@
-using System;
+using System.Collections;
 using UnityEngine;
 
 //This manages: Prefabs to drop on Enemies
@@ -25,19 +25,167 @@ public class GameManager : MonoBehaviour
     private float invasionTimeMax;
     //Set the start of the budgets points; curr. = 15
     [SerializeField]
-    private int budgetPoints;
+    private float budgetPoints;
+    [SerializeField]
+    private float spawnInterval;
+    //Private formula for the budget, changes per wave;
+    private float budgetIncreasePerWave;
     private int roundNumber = 0;
-    private int playerScore = 0;
+    //Public Read-only property
+    public int RoundNumber => roundNumber;
+    //Enemy counter
+    private int activeEnemies = 0;
+    //Button bool for the player so Game manager can spawn it in.
+    public bool isPlayerReady = false;
+    //Wave Types - Trash Overwhelm (all crabs and punchies)
+    //           - All-Budget (normal)
+    //           - Invasion (As many enemies, randomly from all spawns for invasionTimeMax)
+
+    enum waveTypes { TrashOverwhelm, Normal, Invasion};
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        StartCoroutine(WaveLoop());
+    }
+    private IEnumerator WaveLoop()
+    {
+        while(true)
+        {
+            //Yield until Player is READY, using a delegate
+            yield return new WaitUntil(() => isPlayerReady);
+            //Flip for next round
+            isPlayerReady = false;
+            waveTypes wave;
+            roundNumber++;
+            budgetIncreasePerWave = BudgetIncrease();
+            if(roundNumber > 1)
+            {
+                budgetPoints += budgetIncreasePerWave;
+                wave = (waveTypes)Random.Range(0, 3);
+            }
+            else
+            {
+                //Wave 1, cannot have invasion
+                 wave = (waveTypes)Random.Range(0, 2);
+            }
+            float remainingBudget = budgetPoints;
+            //Switch case on wave for our spawner
+            switch (wave)
+            {
+                case waveTypes.TrashOverwhelm:
+                    //Loop while budgetPoints > 0.5F; From 0 - 1, yield spawnInterval
+                    while(remainingBudget >= 0.5F)
+                    {
+                        int randomIndex = Random.Range(0, 2);
+                        EnemyData trash = enemyRoster[randomIndex];
+                        remainingBudget -= trash.spawnPointCost;
+                        SpawnEnemy(trash);
+                        yield return new WaitForSeconds(spawnInterval);
+                    }
+                    break;
+                case waveTypes.Normal:
+                    //while budgetpoints >0.5F, check round num 4 for brutes,
+                    while(remainingBudget >= 0.5F)
+                    {
+                        float bruteCost = 0.75f;
+                        int randomIndex;
+                        if(roundNumber >= 4)
+                        {
+                            //Brutes can be spawned, thus full enemy index
+                            randomIndex = Random.Range(0, enemyRoster.Length);
+                        }
+                        else
+                        {
+                            //Below round 4, no brutes
+                            randomIndex = Random.Range(0, enemyRoster.Length - 1);
+                        }
+                        EnemyData enemy = enemyRoster[randomIndex];
+                        // Brute check, and cost reduction
+                        if(enemy.enemyName == "brute")
+                        {
+                            remainingBudget -= Mathf.Floor((enemy.spawnPointCost * bruteCost));
+                        }
+                        else
+                        {
+                            remainingBudget -= enemy.spawnPointCost;
+                        }
+                        SpawnEnemy(enemy);
+                        yield return new WaitForSeconds(spawnInterval);
+                    }
+                    break;
+                case waveTypes.Invasion:
+                    //Make an elapsed time, and check if less than invasion max
+                    float elapsedTime = 0;
+                    while(elapsedTime <= invasionTimeMax)
+                    {
+                        int randomIndex;
+                        if (roundNumber >= 4)
+                        {
+                            //Brutes can be spawned, thus full enemy index
+                            randomIndex = Random.Range(0, enemyRoster.Length);
+                        }
+                        else
+                        {
+                            //Below round 4, no brutes
+                            randomIndex = Random.Range(0, enemyRoster.Length - 1);
+                        }
+                        EnemyData enemy = enemyRoster[randomIndex];
+                        SpawnEnemy(enemy);
+                        yield return new WaitForSeconds(spawnInterval);
+                        elapsedTime += spawnInterval;
+                    }
+                    break;
+
+            }
+            yield return new WaitUntil(() => activeEnemies <= 0);
+        }
+    }
+    private void EnemyDeathListener()
+    {
+        //If called go down
+        activeEnemies--;
+    }
+    //Listeners for Active Enemies
+    private void OnEnable()
+    {
+        //Tune it with +=, using our function as a reference
+        EnemyBehavior.OnEnemyDied += EnemyDeathListener;
+    }
+    private void OnDisable()
+    {
+        //Tune out with -=, we tune out to prevent memory leaks
+        EnemyBehavior.OnEnemyDied -= EnemyDeathListener;
+    }
+    //Public helper for player method
+    public void ReadyUp()
+    {
+        isPlayerReady = true;   
     }
 
-    // Update is called once per frame
-    void Update()
+    private void SpawnEnemy(EnemyData data)
     {
-        
+        //Random spawn, use enemy prefab, get enemy's component then init its data and increment our counter
+        Transform spawnChoice = spawnPoints[Random.Range(0, spawnPoints.Length)];
+        GameObject enemy = Instantiate(data.prefab, spawnChoice.GetChild(0).position, Quaternion.identity);
+        EnemyBehavior enemyLogic = enemy.GetComponent<EnemyBehavior>();
+        enemyLogic.Initialize(data);
+        activeEnemies++;        
+    }
+    private float BudgetIncrease()
+    {
+        //Formula: BASE[BudgetPoints] + W(IF ROUND EVEN THEN R//2 * 5) + X(Random 3 - 4)
+        //We only calc W + X return addition
+        float addition = 0;
+        float m = 0;
+        float x = 0;
+        if(roundNumber % 2 == 0)
+        {
+            m = (roundNumber / 2) * 5F;
+            addition += m;
+        }
+        x = Random.Range(3, 5);
+        addition += x;
+        return addition;
     }
 }

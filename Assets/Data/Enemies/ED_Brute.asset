@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ED_Brute
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   enemyName: brute
-  prefab: {fileID: 0}
+  prefab: {fileID: 6272324232388432917, guid: b7185b2e3f425424e9b8906af0ee8401, type: 3}
   weaponSprite: {fileID: 0}
   spriteTint: {r: 0.5450981, g: 0, b: 0, a: 1}
   scaleMultiplier: 1.5

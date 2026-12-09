@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd80b002b5e85d4cbe7a8165bbf5f48, type: 3}
+  m_Name: ED_Brute
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  enemyName: brute
+  prefab: {fileID: 0}
+  weaponSprite: {fileID: 0}
+  spriteTint: {r: 0.5450981, g: 0, b: 0, a: 1}
+  scaleMultiplier: 1.5
+  maxHealth: 150
+  moveSpeed: 2.2
+  damage: 25
+  attackRate: 0.8
+  isRanged: 1
+  spawnPointCost: 5
+  pointsOnKill: 250
+  minCashDrop: 150
+  maxCashDrop: 150

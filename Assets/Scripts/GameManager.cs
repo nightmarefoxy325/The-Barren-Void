@@ -19,7 +19,7 @@ public class GameManager : MonoBehaviour
     private Transform[] spawnPoints;
     //Enemy Prefabs, we map their IDs to what gets spawned
     [SerializeField]
-    private GameObject[] enemyPrefabs;
+    private EnemyData[] enemyRoster;
     //For invasion mode on the spawner, how long the relenting assault lasts; curr. = 45 seconds
     [SerializeField]
     private float invasionTimeMax;

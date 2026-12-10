@@ -7,7 +7,6 @@ public class MenuScene : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     public Slot[] itemslots;
-    public Slot[] weaponslots;
     public GameObject menu;
     public bool sceneloaded = true;
     public bool istaken;  //Item slot is currently in Use
@@ -19,6 +18,13 @@ public class MenuScene : MonoBehaviour
     {
         public Button btn;
         public bool hasbeenused;
+        public int id; //this will be used to determine how we find what type of item we are dealing with
+
+        //1-Medkit
+        //2-Battery
+        //3-Hammer
+        //4-Welder
+        //5-Turret
     }
     
     void Start()
@@ -28,11 +34,6 @@ public class MenuScene : MonoBehaviour
             int index = i;
 
             itemslots[i].btn.onClick.AddListener(() => OnItemButtonClicked(index));
-        }
-        for (int i=0;i<weaponslots.Length;i++)
-        {
-            int index = i;
-            weaponslots[i].btn.onClick.AddListener(() => OnWeaponButtonClicked(index));
         }
     }
 
@@ -45,10 +46,6 @@ public class MenuScene : MonoBehaviour
     {
         itemslots[i].btn.image.color = Color.red;
         itemslots[i].hasbeenused = false;  //slot is open again
-    }
-    void OnWeaponButtonClicked(int i)
-    {
-        weaponslots[i].btn.image.color = Color.green;
     }
     public void ShowMenu()
     {

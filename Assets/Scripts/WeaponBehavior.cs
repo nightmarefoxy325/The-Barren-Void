@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using UnityEngine.UIElements;
 
 public class WeaponBehavior : MonoBehaviour
 {
@@ -52,6 +53,7 @@ public class WeaponBehavior : MonoBehaviour
     private float cooldownTimer = 0f;
     PointsBehavior points;
     public GameObject Bullet;
+    public GameObject SpawnRef;
     PlayerBehaviors playerscript;
 
     void Start()
@@ -64,12 +66,15 @@ public class WeaponBehavior : MonoBehaviour
         weapons = new weaponfunctions[6];
         //AddWeapon("Sword", true, false, 0.9f, 30f, 0, "Melee");
         AddWeapon("Pistol", true, true, 1.2f, 40f, 10, "Bullet");
+        AddWeapon("Shotgun", true, true, 2.0f, 70f, 15, "Bullet");
+        AddWeapon("Assault Rifle", true, true, 0.3f, 30f, 11, "Bullet");
         playerscript = player.GetComponent<PlayerBehaviors>();
         curindex = 0;
         if (weapons.Length > 0)
         {
             EquipWeapon(0);
         }
+
     }
 
     // Update is called once per frame
@@ -81,6 +86,7 @@ public class WeaponBehavior : MonoBehaviour
             SwitchWeapon();
             Debug.Log("Total Cells: " + curindex);
         }
+        
         if (cooldownTimer > 0f)
         {
             cooldownTimer -= Time.deltaTime;
@@ -101,20 +107,23 @@ public class WeaponBehavior : MonoBehaviour
             }
             else
             {
-                if (weapons[curindex].weaponName == "Assault Rifle")
+                if (playerscript.inSafeZone==false && playerscript.Menuactive==false)
                 {
-                    if (Input.GetMouseButton(0))
+                    if (weapons[curindex].weaponName == "Assault Rifle")
                     {
-                        Shoot(current);
-                        cooldownTimer = current.FireRate; //Refresh Timer
+                        if (Input.GetMouseButton(0))
+                        {
+                            Shoot(current);
+                            cooldownTimer = current.FireRate; //Refresh Timer
+                        }
                     }
-                }
-                else
-                {
-                    if (Input.GetMouseButtonDown(0))
+                    else
                     {
-                        Shoot(current);
-                        cooldownTimer = current.FireRate;
+                        if (Input.GetMouseButtonDown(0))
+                        {
+                            Shoot(current);
+                            cooldownTimer = current.FireRate;
+                        }
                     }
                 }
             }
@@ -164,21 +173,45 @@ public class WeaponBehavior : MonoBehaviour
     private void Shoot(weaponfunctions ind) //ind=current index/current weapon equipped
     {
         Vector2 direction = playerscript.facingdir;
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         if (Bullet==null)
         {
             Debug.Log("ERROR, BULLET NOT FOUND");
         }
         else
         {
-            Bullet.transform.localScale = new Vector3(0.2f, 0.2f, 1f); //Failsafe since my last project gave me scaling issues
-
             Vector2 spawnPos = (Vector2)player.transform.position + (direction * 0.5f);
-            GameObject bulletClone = Instantiate(Bullet, spawnPos, Quaternion.identity);
-            bulletClone.transform.localScale = new Vector3(0.2f, 0.2f, 1f);
+            GameObject bulletClone = Instantiate(Bullet, SpawnRef.transform.position, Quaternion.Euler(0f, 0f, angle));
             Rigidbody2D bulletRb = bulletClone.GetComponent<Rigidbody2D>();
+            bulletClone.AddComponent<BulletHandler>();
             if (bulletRb!=null)
             {
                 bulletRb.linearVelocity = direction * weapons[curindex].BulletSpeed;
+            }
+            if (ind.weaponName=="Shotgun")
+            {
+
+                Vector2 perpendicular = new Vector2(-direction.y, direction.x);
+                Vector3 finalSpawnPos1 = SpawnRef.transform.position + (Vector3)(perpendicular * 0.10f);
+                Vector3 finalSpawnPos2 = SpawnRef.transform.position + (Vector3)(perpendicular * -0.10f);
+
+                Vector2 finalDir1 = Quaternion.Euler(0f, 0f, 7f) * direction;
+                Vector2 finalDir2 = Quaternion.Euler(0f, 0f, -7) * direction;
+
+                float angle1 = Mathf.Atan2(finalDir1.y, finalDir1.x) * Mathf.Rad2Deg;
+                float angle2 = Mathf.Atan2(finalDir2.y, finalDir2.x) * Mathf.Rad2Deg;
+                GameObject BulletClone1 = Instantiate(Bullet, finalSpawnPos1, Quaternion.Euler(0f, 0f, angle1));
+                GameObject BulletClone2 = Instantiate(Bullet, finalSpawnPos2, Quaternion.Euler(0f, 0f, angle2));
+                BulletClone1.AddComponent<BulletHandler>();
+                BulletClone2.AddComponent<BulletHandler>();
+
+                Rigidbody2D Bullet1RB = BulletClone1.GetComponent<Rigidbody2D>();
+                Rigidbody2D Bullet2RB = BulletClone2.GetComponent<Rigidbody2D>();
+                if (Bullet1RB !=null && Bullet2RB!=null)
+                {   
+                    Bullet1RB.linearVelocity = finalDir1 * ind.BulletSpeed;
+                    Bullet2RB.linearVelocity = finalDir2 * ind.BulletSpeed;
+                }
             }
         }
     }
@@ -197,19 +230,23 @@ public class WeaponBehavior : MonoBehaviour
     //}
     void SwitchWeapon()
     {
-        for (int i = 1; i <= weapons.Length; i++)
+        int startIndex = curindex;
+        do
         {
-            int nextIndex = (curindex + i) % weapons.Length;
-            if (weapons[nextIndex] != null && weapons[nextIndex].available)
+            curindex = (curindex + 1) % weapons.Length;
+            if (weapons[curindex] != null)
             {
-                EquipWeapon(nextIndex);
+                EquipWeapon(curindex);
                 return;
             }
-        }
+        } while (curindex != startIndex);
     }
     private void EquipWeapon(int index)
     {
-
+        if (index < 0 || index >= weapons.Length || weapons[index] == null)
+        {
+            return;
+        }
         curindex = index;
         Debug.Log("Equipped: " + weapons[index].weaponName);
     }

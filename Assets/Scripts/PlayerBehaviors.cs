@@ -35,6 +35,8 @@ public class PlayerBehaviors : MonoBehaviour
     public GameObject InventoryMenuPrefab;
     private GameObject InventoryMenuActive;
     public GameObject WeaponShopMenu;
+    public bool Menuactive;
+    private Animator animationHandler;
     public bool inSafeZone;
 
     public int lives;  //Current number of lives
@@ -54,7 +56,9 @@ public class PlayerBehaviors : MonoBehaviour
         MovementSpeed = BaseMovementSpeed;
         countdown = 1f;
         validMove = true;
+        animationHandler = GetComponent<Animator>();
         playerisDead = false;
+        transform.rotation = Quaternion.Euler(0f, 0f, -90f);
 
         if (InventoryMenuActive == null && InventoryMenuPrefab != null)
         {
@@ -75,10 +79,17 @@ public class PlayerBehaviors : MonoBehaviour
             if (InventoryMenuActive == null)
             {
                 InventoryMenuActive = Instantiate(InventoryMenuPrefab);
+                InventoryMenuActive.SetActive(false);
+            }
+            if (InventoryMenuActive.activeInHierarchy)
+            {
+                InventoryMenuActive.SetActive(false);
+                Menuactive = false;
             }
             else
             {
-                InventoryMenuActive.SetActive(!InventoryMenuActive.activeSelf);
+                InventoryMenuActive.SetActive(true);
+                Menuactive = true;
             }
         }
         if (health<=0)
@@ -91,46 +102,45 @@ public class PlayerBehaviors : MonoBehaviour
     {
         float inputHorizontal = Input.GetAxisRaw("Horizontal");
         float inputVertical = Input.GetAxisRaw("Vertical");
-        if (Input.GetKey(KeyCode.LeftShift) && inputHorizontal != 0 && stamina > 0 || Input.GetKey(KeyCode.RightShift) && inputHorizontal != 0 && stamina > 0)
+        bool isMoving = inputHorizontal != 0 || inputVertical != 0;
+        if (Input.GetKey(KeyCode.LeftShift) && isMoving && stamina > 0 || Input.GetKey(KeyCode.RightShift) && isMoving && stamina > 0)
         {
             MovementSpeed = BaseMovementSpeed * 1.3f;
             stamina -= 0.2f;
+            animationHandler.SetBool("isWalking", true);
+            animationHandler.speed = 1.8f;
         }
         else
         {
             MovementSpeed = BaseMovementSpeed;
+            animationHandler.speed = 1f;
         }
-        flipPlayerSprite(inputHorizontal);
         player_rb.linearVelocity = new Vector2(inputHorizontal * MovementSpeed, inputVertical * MovementSpeed);
-        if (inputHorizontal != 0 || inputVertical!=0)   //Player not moving, reset countdown
+        if (isMoving)
         {
+            animationHandler.SetBool("isWalking", true);
             countdown = 1f;
-            facingdir= new Vector2(inputHorizontal, inputVertical).normalized;
+            facingdir = new Vector2(inputHorizontal, inputVertical).normalized;
+            float angle = Mathf.Atan2(facingdir.y, facingdir.x) * Mathf.Rad2Deg;
+            transform.rotation = Quaternion.Euler(0f, 0f, angle);
         }
-
-        if (inputHorizontal == 0 || stamina < maxstamina)      //Regen Stamina if Stamina!=Max and player not moving
+        else
         {
-            if (countdown > 0)
+            animationHandler.SetBool("isWalking", false);
+            if (stamina < maxstamina)
             {
-                countdown -= Time.deltaTime;
+                if (countdown > 0)
+                {
+                    countdown -= Time.deltaTime;
+                }
+                if (countdown <= 0)
+                {
+                    stamina += StaminaRegen * Time.deltaTime;
+                    stamina = Mathf.Clamp(stamina, 0f, maxstamina);
+                }
+                float angle = Mathf.Atan2(facingdir.y, facingdir.x) * Mathf.Rad2Deg;
+                transform.rotation = Quaternion.Euler(0f, 0f, angle);
             }
-            if (countdown <= 0)
-            {
-                stamina += StaminaRegen * Time.deltaTime;
-                stamina = Mathf.Clamp(stamina, 0f, maxstamina);
-            }
-        }
-    }
-    private void flipPlayerSprite(float input)
-    {
-        //this function will help the player face the direction they are moving
-        if (input > 0)
-        {
-            transform.eulerAngles = new Vector3(0, 0, 0);       //if we get around to making individual direction sprites we will change this to an animation bool
-        }
-        else if (input < 0)
-        {
-            transform.eulerAngles = new Vector3(0, 180, 0);
         }
     }
     private void OnCollisionEnter2D(Collision2D collision)
@@ -138,6 +148,7 @@ public class PlayerBehaviors : MonoBehaviour
         if (collision.gameObject.CompareTag("Shop"))
         {
             ItemShop.SetActive(true);
+            Menuactive = true;
         }
     }
     private void OnCollisionExit2D(Collision2D collision)
@@ -145,6 +156,7 @@ public class PlayerBehaviors : MonoBehaviour
         if (collision.gameObject.CompareTag("Shop"))
         {
             ItemShop.SetActive(false);
+            Menuactive = false;
             ItemsShopScript shopScript = ItemShop.GetComponent<ItemsShopScript>();
             if (shopScript != null && shopScript.weaponshopactive != null)
             {
@@ -188,6 +200,7 @@ public class PlayerBehaviors : MonoBehaviour
         if (collision.gameObject.CompareTag("SafeZone"))
         {
             inSafeZone = true;
+
         }
     }
     private void OnTriggerExit2D(Collider2D collision)

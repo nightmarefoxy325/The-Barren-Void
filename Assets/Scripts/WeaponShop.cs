@@ -58,14 +58,6 @@ public class WeaponShop : MonoBehaviour
     }
     private void ImpactButton()
     {
-        for (int p = 0; p < Getinventory.weaponslots.Length; p++)
-        {
-            if (Getinventory.weaponslots[p].hasbeenused == false)
-            {
-                Getinventory.weaponslots[p].btn.image.color = Color.green;
-                Getinventory.weaponslots[p].hasbeenused = true;
-                break;
-            }
-        }
+
     }
 }

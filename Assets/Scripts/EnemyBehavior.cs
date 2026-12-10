@@ -6,7 +6,7 @@ public class EnemyBehavior : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private float MoveSpeed;
-    private int health;
+    public float health;
     private int damage;
     private int PointsOnKill;
     private float attackRate;

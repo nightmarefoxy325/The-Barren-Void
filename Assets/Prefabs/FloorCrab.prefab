@@ -203,4 +203,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bd94f72b7f30ee4bbb2390a3d6c247f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBehavior
-  Player: {fileID: 0}
+  health: 0
+  wallLayer:
+    serializedVersion: 2
+    m_Bits: 256

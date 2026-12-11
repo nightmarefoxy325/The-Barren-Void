@@ -16,9 +16,9 @@ MonoBehaviour:
   prefab: {fileID: 8153874155136880855, guid: 692470ef9e2277a45a64c2e00f95b98f, type: 3}
   weaponSprite: {fileID: 0}
   spriteTint: {r: 1, g: 1, b: 1, a: 1}
-  scaleMultiplier: 0.5
+  scaleMultiplier: 0.6
   maxHealth: 10
-  moveSpeed: 4.2
+  moveSpeed: 3.9
   damage: 2
   attackRate: 1.5
   isRanged: 0

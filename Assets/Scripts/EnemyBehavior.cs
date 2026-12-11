@@ -13,7 +13,7 @@ public class EnemyBehavior : MonoBehaviour
 
     private SpriteRenderer EnemySprite;
     PointsBehavior points;
-    public Transform Player; //So enemy can target player
+    private Transform Player; //So enemy can target player; Now private since injected
     Rigidbody2D rb;
     private PlayerBehaviors playerscript;
     private float cd;
@@ -24,6 +24,16 @@ public class EnemyBehavior : MonoBehaviour
     private bool isDead = false;
     //This is our event action to pass to GameManager to maintain o(1) death event
     public static event Action OnEnemyDied;
+    //Layer Mask for the Walls
+    [SerializeField]
+    private LayerMask wallLayer;
+    private RaycastHit2D hit;
+    private FlowField flowField;
+    [SerializeField]
+    private float closeRadius = 2.5f;
+    [SerializeField]
+    private float attackRange = 1.0f;
+    private Vector2 flankOffset;
 
     private void Awake()
     {
@@ -32,19 +42,8 @@ public class EnemyBehavior : MonoBehaviour
         animator = GetComponent<Animator>();
         enemyCollider = GetComponent<Collider2D>();
         EnemySprite = GetComponent<SpriteRenderer>();
+        //Debug.Log(wallLayer.value);
     }
-    void Start()
-    {
-        points = FindAnyObjectByType<PointsBehavior>();
-        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
-        playerscript= GameObject.FindAnyObjectByType<PlayerBehaviors>();
-        //Testing
-        if (playerObj != null)
-        {
-            Player = playerObj.transform;
-        }
-    }
-
     // Swapped to FixedUpdate so colliders won't stutter on walls
     void FixedUpdate()
     {
@@ -62,7 +61,7 @@ public class EnemyBehavior : MonoBehaviour
 
         }
     }
-    public void Initialize(EnemyData data)
+    public void Initialize(EnemyData data, Transform player, PlayerBehaviors pS, PointsBehavior p, FlowField fF)
     {
         //Get data.vars and set to our data
         health = data.maxHealth;
@@ -70,28 +69,53 @@ public class EnemyBehavior : MonoBehaviour
         damage = data.damage;
         PointsOnKill = data.pointsOnKill;
         attackRate = data.attackRate;
+        //Set internal vars to the variables
+        Player = player;
+        playerscript = pS;
+        points = p;
+        flowField = fF;
+        //Angle + Flank Offset
+        float radius = UnityEngine.Random.Range(0f, 360f) * Mathf.Deg2Rad;
+        flankOffset = new Vector2(Mathf.Cos(radius), Mathf.Sin(radius));
         //Change the sprite features for enemy type
         EnemySprite.color = data.spriteTint;
         transform.localScale = new Vector3(data.scaleMultiplier, data.scaleMultiplier, 1);
     }
-    private void flipEnemySprite(float x)
+    private void FaceTarget(Vector2 targetPOS)
     {
-        if (x > 0)
-        {
-            transform.eulerAngles = new Vector3(0, 0, 0);
-        }
-        else if (x < 0)
-        {
-            transform.eulerAngles = new Vector3(0, 180, 0);
-        }
+        //Take Vector 2, and face the sprite towards an angle
+        Vector2 dir = targetPOS - rb.position;
+        float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+        rb.rotation = angle;
     }
     private void TargetPlayer()
     {
-        Vector2 Target = Player.transform.position;
-        Vector2 moveTarget = Vector2.MoveTowards(rb.position, Target, MoveSpeed * Time.fixedDeltaTime);
-        float moveDirectionX = Target.x - rb.position.x;
-        flipEnemySprite(moveDirectionX);
-        rb.MovePosition(moveTarget);
+        //Checks with bool can see, then uses flow field logic to get a direction towards player
+        if(CanSeePlayer())
+        {
+            float dist = Vector2.Distance(rb.position, Player.position);
+            Vector2 Target = Player.position;
+            if(dist <= closeRadius && dist > attackRange)
+            {
+                Target = (Vector2)Player.position + flankOffset * attackRange;
+            }
+            Vector2 moveTarget = Vector2.MoveTowards(rb.position, Target, MoveSpeed * Time.fixedDeltaTime);
+            FaceTarget(Player.position);
+            rb.MovePosition(moveTarget);
+        }
+        else
+        {
+            if(flowField != null)
+            {
+                Vector2 moveDir = flowField.GetDirection(rb.position);
+                if(moveDir != Vector2.zero)
+                {
+                    Vector2 nextPos = rb.position + moveDir * MoveSpeed * Time.fixedDeltaTime;
+                    FaceTarget(rb.position + moveDir);
+                    rb.MovePosition(nextPos);
+                }
+            }
+        }
     }
     private void Die()
     {
@@ -133,7 +157,24 @@ public class EnemyBehavior : MonoBehaviour
             cd = attackRate;
         }
     }
-
+    private bool CanSeePlayer()
+    {
+        //Check if can see player, using wall layer and player
+         hit = Physics2D.Linecast(rb.position, Player.position, wallLayer);
+        bool CanSee = hit.collider == null;
+        if(CanSee)
+        {
+            Debug.DrawLine(rb.position, Player.position, CanSee ? Color.green : Color.red);
+            return true;
+        }
+        else
+        {
+            Debug.DrawLine(rb.position, Player.position, CanSee ? Color.green : Color.red);
+            return false;
+        }
+        //Check the colors switch in debug, comment out
+        
+    }
     private void SpawnEnemyScript()
     {
         //This will never get called I just wanted to write down how to spawn it

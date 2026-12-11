@@ -28,6 +28,15 @@ public class GameManager : MonoBehaviour
     private float budgetPoints;
     [SerializeField]
     private float spawnInterval;
+    //O(1) Meta-Data for enemies
+    [Header("Scene References")]
+    [SerializeField]
+    private Transform player;
+    [SerializeField]
+    private PointsBehavior points;
+    private PlayerBehaviors playerScript;
+    private FlowField flowField;
+
     //Private formula for the budget, changes per wave;
     private float budgetIncreasePerWave;
     private int roundNumber = 0;
@@ -43,6 +52,12 @@ public class GameManager : MonoBehaviour
 
     enum waveTypes { TrashOverwhelm, Normal, Invasion};
 
+    //Grab player behaviors
+    private void Awake()
+    {
+        playerScript = player.GetComponent<PlayerBehaviors>();
+        flowField = GetComponent<FlowField>();
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -80,7 +95,7 @@ public class GameManager : MonoBehaviour
                         int randomIndex = Random.Range(0, 2);
                         EnemyData trash = enemyRoster[randomIndex];
                         remainingBudget -= trash.spawnPointCost;
-                        SpawnEnemy(trash);
+                        SpawnEnemy(trash, player, playerScript, points, flowField);
                         yield return new WaitForSeconds(spawnInterval);
                     }
                     break;
@@ -110,7 +125,7 @@ public class GameManager : MonoBehaviour
                         {
                             remainingBudget -= enemy.spawnPointCost;
                         }
-                        SpawnEnemy(enemy);
+                        SpawnEnemy(enemy, player, playerScript, points, flowField);
                         yield return new WaitForSeconds(spawnInterval);
                     }
                     break;
@@ -131,7 +146,7 @@ public class GameManager : MonoBehaviour
                             randomIndex = Random.Range(0, enemyRoster.Length - 1);
                         }
                         EnemyData enemy = enemyRoster[randomIndex];
-                        SpawnEnemy(enemy);
+                        SpawnEnemy(enemy, player, playerScript, points, flowField);
                         yield return new WaitForSeconds(spawnInterval);
                         elapsedTime += spawnInterval;
                     }
@@ -163,13 +178,13 @@ public class GameManager : MonoBehaviour
         isPlayerReady = true;   
     }
 
-    private void SpawnEnemy(EnemyData data)
+    private void SpawnEnemy(EnemyData data, Transform player, PlayerBehaviors playerScript, PointsBehavior points, FlowField flowField)
     {
         //Random spawn, use enemy prefab, get enemy's component then init its data and increment our counter
         Transform spawnChoice = spawnPoints[Random.Range(0, spawnPoints.Length)];
         GameObject enemy = Instantiate(data.prefab, spawnChoice.GetChild(0).position, Quaternion.identity);
         EnemyBehavior enemyLogic = enemy.GetComponent<EnemyBehavior>();
-        enemyLogic.Initialize(data);
+        enemyLogic.Initialize(data, player, playerScript, points, flowField);
         activeEnemies++;        
     }
     private float BudgetIncrease()

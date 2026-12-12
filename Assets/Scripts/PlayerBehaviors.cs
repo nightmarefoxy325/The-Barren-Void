@@ -13,7 +13,7 @@ public class PlayerBehaviors : MonoBehaviour
     private float BaseMovementSpeed;
 
 
-    public int health;   //Current health
+    public float health;   //Current health
     public int maxhealth;//Max amount of health for health, so health can heal and max health can change
     public int armor;    //Current armor health
     public int maxarmor; //Max amount of health for armor, so armor can heal and max armor can change
@@ -25,6 +25,7 @@ public class PlayerBehaviors : MonoBehaviour
     public TMP_Text LivesDisp;
     public TMP_Text HealthDisp;
     public TMP_Text StaminaDisp;
+    public TMP_Text armorDisp;
     public Vector2 facingdir;
     private float StaminaRegen = 10f;
     private float countdown;
@@ -32,6 +33,7 @@ public class PlayerBehaviors : MonoBehaviour
     private bool playerisDead;
     public GameObject ItemShop;
     private float deathTimer = 5.0f;
+    private float knockoutTimer = 3.0f;
     public GameObject InventoryMenuPrefab;
     private GameObject InventoryMenuActive;
     public GameObject WeaponShopMenu;
@@ -44,10 +46,10 @@ public class PlayerBehaviors : MonoBehaviour
     void Start()
     {
         lives = 3;
-        health = 100;
+        health = 80;
         maxhealth = 100;
         armor = 0; //Player should not spawn with armor
-        maxarmor = 0;
+        maxarmor = 50;
         stamina = 100;
         maxstamina = 100;
         playersprite = GetComponent<SpriteRenderer>();
@@ -74,6 +76,7 @@ public class PlayerBehaviors : MonoBehaviour
         HealthDisp.text = health.ToString("F0");
         StaminaDisp.text = stamina.ToString("F0");
         LivesDisp.text = lives.ToString("F0");
+        armorDisp.text = armor.ToString("F0");
         if (Input.GetKeyDown(KeyCode.M))
         {
             if (InventoryMenuActive == null)
@@ -170,8 +173,17 @@ public class PlayerBehaviors : MonoBehaviour
         //Player has reached 0 health, reset conditions or handle actual death
         if (lives==0)
         {
+            if (deathTimer>0)
+            {
+                animationHandler.SetBool("IsDead", true);
+                deathTimer -= Time.deltaTime;
+            }
+            else
+            {
+                animationHandler.SetBool("IsDead", false);
+                SceneManager.LoadScene("GameOver");
+            }
             //Move Player to GameOver Screen
-            SceneManager.LoadScene("GameOver");
         }
         else
         {
@@ -179,18 +191,20 @@ public class PlayerBehaviors : MonoBehaviour
             lives--;
             validMove = false;
             playerisDead = true;
-            if (deathTimer > 0)
+            if (knockoutTimer > 0)
             {
-                deathTimer -= Time.deltaTime;
+                animationHandler.SetBool("KnockedOut", true);
+                knockoutTimer -= Time.deltaTime;
             }
             else
             {
+                animationHandler.SetBool("KnockedOut", false);
                 gameObject.transform.position = respawnPoint.position;
                 player_rb.position = respawnPoint.position;
                 health = 100;
                 validMove = true;
                 playerisDead = false;
-                deathTimer = 5.0f;
+                knockoutTimer = 5.0f;
 
             }
         }

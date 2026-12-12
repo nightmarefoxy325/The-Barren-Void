@@ -11,6 +11,7 @@ TagManager:
   - SafeZone
   - Wall
   - Bullet
+  - Turret
   layers:
   - Default
   - TransparentFX
@@ -24,9 +25,9 @@ TagManager:
   - Player
   - SafeWall
   - SniperBullet
-  - 
-  - 
-  - 
+  - Turret
+  - LaserWall
+  - Bullet
   - 
   - 
   - 

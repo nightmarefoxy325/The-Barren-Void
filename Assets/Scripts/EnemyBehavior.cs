@@ -152,7 +152,23 @@ public class EnemyBehavior : MonoBehaviour
             if (playerscript != null)
             {
                 animator.SetTrigger("Attack");
-                playerscript.health -= damage;
+                if (playerscript.armor!=0)
+                {
+                    playerscript.armor -= damage;
+                    if (playerscript.armor<=0)
+                    {
+                        playerscript.armor = 0;
+                    }
+                }
+                else
+                {
+                    playerscript.health -= damage;
+                    if (playerscript.health<=0)
+                    {
+                        playerscript.health = 0;
+                    }
+                }
+                
             }
             cd = attackRate;
         }

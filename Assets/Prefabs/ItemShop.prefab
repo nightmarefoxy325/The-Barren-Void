@@ -1509,7 +1509,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1761471532517113340
 Transform:
   m_ObjectHideFlags: 0
@@ -1538,7 +1538,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94199afc0258bda4a91eccbacc01ecdf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemsShopScript
-  WeaponsShopPrefab: {fileID: 0}
+  WeaponsShopPrefab: {fileID: 3103544318175451146, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
   weaponshopactive: {fileID: 0}
   Welder: {fileID: -6157571508150096984, guid: 5047c08ee78e54349bef0bc24cb7b0e1, type: 3}
   Turret: {fileID: -539579915749326718, guid: e75c856dfeed0a942836db3cf738552d, type: 3}
@@ -1772,7 +1772,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4265849664945460110}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5903960038419681923}
+        m_TargetAssemblyTypeName: ItemsShopScript, Assembly-CSharp
+        m_MethodName: AccessWeaponsShop
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &6646544007787439857
 GameObject:
   m_ObjectHideFlags: 0

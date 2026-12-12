@@ -1,6 +1,8 @@
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using System.Collections;
 
 public class MenuScene : MonoBehaviour
 {
@@ -11,6 +13,14 @@ public class MenuScene : MonoBehaviour
     public bool sceneloaded = true;
     public bool istaken;  //Item slot is currently in Use
     public string ItemType;
+    private float overdriveTimer;
+    GameObject playerobject;
+    public GameObject turret;
+    public GameObject Wall;
+    PlayerBehaviors playerscript;
+    WeaponBehavior weaponscript;
+    private bool activeOverdrive;
+    float halfspeed;
 
 
     [System.Serializable]
@@ -29,6 +39,14 @@ public class MenuScene : MonoBehaviour
     
     void Start()
     {
+        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+        if (playerObj != null)
+        {
+            playerscript = playerObj.GetComponent<PlayerBehaviors>();
+            weaponscript = playerObj.GetComponent<WeaponBehavior>();
+        }
+        overdriveTimer = 6.0f;
+        playerobject = GameObject.FindWithTag("Player");
         for (int i=0;i<itemslots.Length;i++)
         {
             int index = i;
@@ -40,12 +58,82 @@ public class MenuScene : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (activeOverdrive)
+        {
+            if (overdriveTimer > 0)
+            {
+                overdriveTimer -= Time.deltaTime;
+            }
+            else
+            {
+                weaponscript.weapons[weaponscript.curindex].FireRate = weaponscript.weapons[weaponscript.curindex].FireRate * 2f;
+                activeOverdrive = false;
+            }
+        }
     }
     void OnItemButtonClicked(int i)
     {
-        itemslots[i].btn.image.color = Color.red;
-        itemslots[i].hasbeenused = false;  //slot is open again
+        if (itemslots[i].id ==1)
+        {
+            playerscript.health += 50;
+            playerscript.stamina += 50f;
+            if (playerscript.health > playerscript.maxhealth)
+            {
+                playerscript.health = playerscript.maxhealth;
+            }
+            itemslots[i].btn.image.sprite = null;
+            itemslots[i].hasbeenused = false;
+            itemslots[i].id = 0;
+        }
+        else if (itemslots[i].id ==2)
+        {
+            if (!activeOverdrive)
+            {
+                float baseCooldown = weaponscript.weapons[weaponscript.curindex].FireRate;
+                halfspeed = weaponscript.weapons[weaponscript.curindex].FireRate * 0.5f;
+                weaponscript.weapons[weaponscript.curindex].FireRate -= halfspeed;
+                weaponscript.weapons[weaponscript.curindex].BulletSpeed *= 1.5f;
+                activeOverdrive = true;
+            }
+            overdriveTimer = 6.0f;
+            itemslots[i].btn.image.sprite = null;
+            itemslots[i].hasbeenused = false;
+            itemslots[i].id = 0;
+        }
+        else if (itemslots[i].id == 3)
+        {
+            float distToPlayer = 1.5f;
+            Vector2 SpawnLoc= (Vector2)playerobject.transform.position + ((Vector2)playerobject.transform.right * distToPlayer);
+            GameObject LaserWall = Instantiate(Wall, SpawnLoc, Quaternion.identity);
+            itemslots[i].btn.image.sprite = null;
+            itemslots[i].hasbeenused = false;
+            itemslots[i].id = 0;
+        }
+        else if (itemslots[i].id == 4)
+        {
+            if (playerscript.armor==playerscript.maxarmor)
+            {
+                //Invalid, player is at max
+            }
+            else
+            {
+                playerscript.armor += 50;
+                if (playerscript.armor>playerscript.maxarmor)
+                {
+                    playerscript.armor = playerscript.maxarmor;
+                }
+                itemslots[i].btn.image.sprite = null;
+                itemslots[i].hasbeenused = false;
+                itemslots[i].id = 0;
+            }
+        }
+        else if (itemslots[i].id == 5)
+        {
+            GameObject spawnedTurret = Instantiate(turret, playerobject.transform.position, Quaternion.identity);
+            itemslots[i].btn.image.sprite = null;
+            itemslots[i].hasbeenused = false;
+            itemslots[i].id = 0;
+        }
     }
     public void ShowMenu()
     {

@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class BulletHandler : MonoBehaviour
@@ -34,7 +35,45 @@ public class BulletHandler : MonoBehaviour
                     int cell = weaponstats.curindex;
                     float dmg = weaponstats.weapons[cell].Damage;
                     enemystats.health -= dmg;
+                if (weaponstats.isrocket==true)
+                {
+                    float radius = 3f;
+                    Collider2D[] successfulhits = Physics2D.OverlapCircleAll(transform.position, radius);
+                    foreach (Collider2D hits in successfulhits)
+                    {
+                        EnemyBehavior SplashEffect = hits.GetComponent<EnemyBehavior>();
+                        if (hits.CompareTag("Enemy"))
+                        {
+                            if (SplashEffect!=null)
+                            {
+                                SplashEffect.health -= 40;
+                            }
+                            
+                        }
+                    }
+                }
             }
+            Destroy(gameObject);
+        }
+    }
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Enemy"))
+        {
+            EnemyBehavior enemystats = collision.gameObject.GetComponent<EnemyBehavior>();
+            if (weaponstats == null)
+            {
+                weaponstats = FindAnyObjectByType<WeaponBehavior>();
+            }
+            if (weaponstats!=null && enemystats!=null)
+            {
+                int cell = weaponstats.curindex;
+                float dmg = weaponstats.weapons[cell].Damage;
+                enemystats.health -= dmg;
+            }
+        }
+        if (collision.gameObject.CompareTag("Wall"))
+        {
             Destroy(gameObject);
         }
     }

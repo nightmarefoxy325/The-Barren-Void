@@ -2596,7 +2596,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4254879182984298531
 Transform:
   m_ObjectHideFlags: 0
@@ -2666,6 +2666,8 @@ MonoBehaviour:
   sceneloaded: 1
   istaken: 1
   ItemType: 
+  turret: {fileID: 3957075756370474369, guid: 552880ca3ca9d4e4aa8e2c5ae9052261, type: 3}
+  Wall: {fileID: 6193813796312377106, guid: 45ee7ec8f466c0a45b82a8ff55a56200, type: 3}
 --- !u!1 &8189363412201026977
 GameObject:
   m_ObjectHideFlags: 0

@@ -46,6 +46,14 @@ public class EnemyBehavior : MonoBehaviour
     private GameObject bulletPrefab;
     [SerializeField]
     private Transform[] muzzlePoints;
+    private AudioSource sounds;
+    [Header("Sound Clips")]
+    [SerializeField]
+    private AudioClip shootClip;
+    [SerializeField]
+    private AudioClip hitClip;
+    [SerializeField]
+    private AudioClip deathClip;
 
     private void Awake()
     {
@@ -54,6 +62,7 @@ public class EnemyBehavior : MonoBehaviour
         animator = GetComponent<Animator>();
         enemyCollider = GetComponent<Collider2D>();
         EnemySprite = GetComponent<SpriteRenderer>();
+        sounds = GetComponent<AudioSource>();
         //Debug.Log(wallLayer.value);
     }
     // Swapped to FixedUpdate so colliders won't stutter on walls
@@ -155,6 +164,8 @@ public class EnemyBehavior : MonoBehaviour
         }
         animator.SetTrigger("Die");
         OnEnemyDied?.Invoke();
+        //Call the death sound on point of death
+        AudioSource.PlayClipAtPoint(deathClip, this.gameObject.transform.position);
         //Overload Destroy to delay for animation (about 0.5 - 0.8f) -> WILL TEST
         Destroy(gameObject, 0.5f);
     }
@@ -173,10 +184,15 @@ public class EnemyBehavior : MonoBehaviour
                 return;
             }
 
-            Debug.Log("Player Has been Hit!");
+            //Debug.Log("Player Has been Hit!");S
             if (playerscript != null)
             {
                 animator.SetTrigger("Attack");
+                if(!isRanged && shootClip != null)
+                {
+                    //Play shootClip (melee)
+                    sounds.PlayOneShot(shootClip);
+                }
                 if (playerscript.armor!=0)
                 {
                     playerscript.armor -= damage;
@@ -244,11 +260,13 @@ public class EnemyBehavior : MonoBehaviour
         {
             //Animator trigger
             animator.SetTrigger("Hit");
+            sounds.PlayOneShot(hitClip);
         }
     }
     private void Shoot()
     {
         animator.SetTrigger("Attack");
+        sounds.pitch = UnityEngine.Random.Range(0.8F, 1.1F);
         //Loop the transforms
         foreach(Transform t in muzzlePoints)
         {
@@ -261,6 +279,7 @@ public class EnemyBehavior : MonoBehaviour
             bullet.GetComponent<EnemyBullet>().damage = damage;
             //Velocity is to bullet speed
             bullet.GetComponent<Rigidbody2D>().linearVelocity = dir * bulletSpeed;
+            sounds.PlayOneShot(shootClip);
         }
     }
 }

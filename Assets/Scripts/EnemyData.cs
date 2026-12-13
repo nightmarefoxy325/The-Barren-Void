@@ -10,7 +10,6 @@ public class EnemyData : ScriptableObject
     [Header("Identity & Visuals")]
     public string enemyName;
     public GameObject prefab; // Base_Alien(variants) or FloorCrab
-    public Sprite weaponSprite;
     public Color spriteTint = Color.white;
     public float scaleMultiplier = 1f; // 0.5 for FloorCrab; 1.5 for Brutes
 

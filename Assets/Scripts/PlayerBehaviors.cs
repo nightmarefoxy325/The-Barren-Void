@@ -43,6 +43,8 @@ public class PlayerBehaviors : MonoBehaviour
 
     public int lives;  //Current number of lives
     public int maxlives = 5;  //Max number of lives, do not want to change this as to make sure displays work fine
+    //Read-Only bool for preventing input in death
+    public bool CanAct => validMove;
     void Start()
     {
         lives = 3;
@@ -77,7 +79,7 @@ public class PlayerBehaviors : MonoBehaviour
         StaminaDisp.text = stamina.ToString("F0");
         LivesDisp.text = lives.ToString("F0");
         armorDisp.text = armor.ToString("F0");
-        if (Input.GetKeyDown(KeyCode.M))
+        if (CanAct && Input.GetKeyDown(KeyCode.M))
         {
             if (InventoryMenuActive == null)
             {
@@ -97,12 +99,21 @@ public class PlayerBehaviors : MonoBehaviour
         }
         if (health<=0)
         {
-            LivesDisp.text = 0.ToString("F0");
+            //Commented since display is updated in LN#78 {DS}
+            //LivesDisp.text = 0.ToString("F0");
             Die();
         }
     }
     void MovePlayer()
     {
+        //Add a bool check to prevent sliding while dead {DS}
+        if(!validMove)
+        {
+            animationHandler.SetBool("isWalking", false);
+            player_rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
         float inputHorizontal = Input.GetAxisRaw("Horizontal");
         float inputVertical = Input.GetAxisRaw("Vertical");
         bool isMoving = inputHorizontal != 0 || inputVertical != 0;
@@ -176,6 +187,7 @@ public class PlayerBehaviors : MonoBehaviour
             if (deathTimer>0)
             {
                 animationHandler.SetBool("IsDead", true);
+                validMove = false;
                 deathTimer -= Time.deltaTime;
             }
             else
@@ -188,9 +200,13 @@ public class PlayerBehaviors : MonoBehaviour
         else
         {
             //Player has died but still has backup lives, respawn to checkpoint and remove lives
-            lives--;
-            validMove = false;
-            playerisDead = true;
+            //Check the bool, and prevent multiple fires of lives-- {DS};
+            if(!playerisDead)
+            {
+                validMove = false;
+                playerisDead = true;
+                animationHandler.Play("PlayerUnconscious");
+            }
             if (knockoutTimer > 0)
             {
                 animationHandler.SetBool("KnockedOut", true);
@@ -202,6 +218,7 @@ public class PlayerBehaviors : MonoBehaviour
                 gameObject.transform.position = respawnPoint.position;
                 player_rb.position = respawnPoint.position;
                 health = 100;
+                lives--;
                 validMove = true;
                 playerisDead = false;
                 knockoutTimer = 5.0f;

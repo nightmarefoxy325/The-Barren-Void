@@ -34,7 +34,7 @@ public class BulletHandler : MonoBehaviour
             {
                     int cell = weaponstats.curindex;
                     float dmg = weaponstats.weapons[cell].Damage;
-                    enemystats.health -= dmg;
+                    enemystats.TakeDamage(dmg);
                 if (weaponstats.isrocket==true)
                 {
                     float radius = 3f;
@@ -46,7 +46,7 @@ public class BulletHandler : MonoBehaviour
                         {
                             if (SplashEffect!=null)
                             {
-                                SplashEffect.health -= 40;
+                                SplashEffect.TakeDamage(40f);
                             }
                             
                         }
@@ -56,7 +56,8 @@ public class BulletHandler : MonoBehaviour
             Destroy(gameObject);
         }
     }
-    private void OnTriggerEnter2D(Collider2D collision)
+    //Swap to stay, so it locks on to all enemies until null - {DS}
+    private void OnTriggerStay2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("Enemy"))
         {
@@ -69,7 +70,7 @@ public class BulletHandler : MonoBehaviour
             {
                 int cell = weaponstats.curindex;
                 float dmg = weaponstats.weapons[cell].Damage;
-                enemystats.health -= dmg;
+                enemystats.TakeDamage(dmg);
             }
         }
         if (collision.gameObject.CompareTag("Wall"))

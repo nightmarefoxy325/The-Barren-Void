@@ -203,16 +203,16 @@ AnimatorStateMachine:
     m_Position: {x: 330, y: 130, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -4135091959726064220}
-    m_Position: {x: 580, y: 140, z: 0}
+    m_Position: {x: 560, y: 130, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 8563765353378707179}
-    m_Position: {x: 320, y: 270, z: 0}
+    m_Position: {x: 360, y: 270, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 3361576784421620725}
-    m_Position: {x: 80, y: 200, z: 0}
+    m_Position: {x: 170, y: 190, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 9111393765887790834}
-    m_Position: {x: 115, y: 265, z: 0}
+    m_Position: {x: 670, y: 290, z: 0}
   m_ChildStateMachines: []
   m_AnyStateTransitions:
   - {fileID: 5523454096864563737}

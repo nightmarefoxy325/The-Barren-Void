@@ -10,7 +10,7 @@ public class FlowField : MonoBehaviour
     [SerializeField]
     private Transform playerPOS;
     [SerializeField]
-    private float wallRepulsion = 0.4f;
+    private float wallRepulsion;
     //Private vars
     private BoundsInt bounds;
     private Vector2[,] flowDirection;
@@ -92,7 +92,7 @@ public class FlowField : MonoBehaviour
                 queue.Enqueue(next);
                 //Adjust for a wall-bias to keep enemies away
                 Vector2 direction = new Vector2(curr.x - next.x, curr.y - next.y);
-                for(int i = 0; i < 4; i++)
+                for(int i = 0; i < neighbors.Length; i++)
                 {
                     //Close to wall
                     if(tileMap.HasTile(next + neighbors[i]))

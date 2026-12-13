@@ -77,6 +77,11 @@ public class WeaponBehavior : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //Check script and CanAct bool, to prevent shooting in death
+        if(playerscript != null && !playerscript.CanAct)
+        {
+            return;
+        }
         //UpdateSwordPosition();
         if (Input.GetKeyDown(KeyCode.E))
         {

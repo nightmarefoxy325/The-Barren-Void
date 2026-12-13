@@ -34,6 +34,18 @@ public class EnemyBehavior : MonoBehaviour
     [SerializeField]
     private float attackRange = 1.0f;
     private Vector2 flankOffset;
+    //Ranged Info for enemy data that is booled for range
+    [Header("Ranged Data")]
+    [SerializeField]
+    private bool isRanged = false;
+    [SerializeField]
+    private float shootRange;
+    [SerializeField]
+    private float bulletSpeed = 10f;
+    [SerializeField]
+    private GameObject bulletPrefab;
+    [SerializeField]
+    private Transform[] muzzlePoints;
 
     private void Awake()
     {
@@ -51,6 +63,10 @@ public class EnemyBehavior : MonoBehaviour
         if(isDead || Player == null || playerscript == null)
         {
             return;
+        }
+        if(cd > 0)
+        {
+            cd -= Time.fixedDeltaTime;
         }
         if (!playerscript.inSafeZone)
         {
@@ -90,17 +106,27 @@ public class EnemyBehavior : MonoBehaviour
     }
     private void TargetPlayer()
     {
+        //Make Face before check, always facing (easier logic)
+        FaceTarget(Player.position);
         //Checks with bool can see, then uses flow field logic to get a direction towards player
         if(CanSeePlayer())
         {
             float dist = Vector2.Distance(rb.position, Player.position);
+            if(isRanged && dist <= shootRange)
+            {
+                if(cd <= 0)
+                {
+                    Shoot();
+                    cd = attackRate;
+                    return;
+                }
+            }
             Vector2 Target = Player.position;
             if(dist <= closeRadius && dist > attackRange)
             {
                 Target = (Vector2)Player.position + flankOffset * attackRange;
             }
             Vector2 moveTarget = Vector2.MoveTowards(rb.position, Target, MoveSpeed * Time.fixedDeltaTime);
-            FaceTarget(Player.position);
             rb.MovePosition(moveTarget);
         }
         else
@@ -111,7 +137,6 @@ public class EnemyBehavior : MonoBehaviour
                 if(moveDir != Vector2.zero)
                 {
                     Vector2 nextPos = rb.position + moveDir * MoveSpeed * Time.fixedDeltaTime;
-                    FaceTarget(rb.position + moveDir);
                     rb.MovePosition(nextPos);
                 }
             }
@@ -144,7 +169,7 @@ public class EnemyBehavior : MonoBehaviour
         {
             if (cd > 0)
             {
-                cd -= Time.fixedDeltaTime;
+                //cd -= Time.fixedDeltaTime; Called in FixedUpdate {DS}
                 return;
             }
 
@@ -176,16 +201,16 @@ public class EnemyBehavior : MonoBehaviour
     private bool CanSeePlayer()
     {
         //Check if can see player, using wall layer and player
-         hit = Physics2D.Linecast(rb.position, Player.position, wallLayer);
+         hit = Physics2D.CircleCast(rb.position, 0.35f, (Player.position - (Vector3)rb.position).normalized, Vector2.Distance(rb.position, Player.position), wallLayer);
         bool CanSee = hit.collider == null;
         if(CanSee)
         {
-            Debug.DrawLine(rb.position, Player.position, CanSee ? Color.green : Color.red);
+            //Debug.DrawLine(rb.position, Player.position, CanSee ? Color.green : Color.red);
             return true;
         }
         else
         {
-            Debug.DrawLine(rb.position, Player.position, CanSee ? Color.green : Color.red);
+            //Debug.DrawLine(rb.position, Player.position, CanSee ? Color.green : Color.red);
             return false;
         }
         //Check the colors switch in debug, comment out
@@ -202,7 +227,7 @@ public class EnemyBehavior : MonoBehaviour
         //       tint the sprite, and scale via scalar reference
     }
     //Public method for enemy to take damage for your bullet method
-    public void TakeDamage(int amount)
+    public void TakeDamage(float amount)
     {
         //Check if dead, subtract from health, check health for death
         //else hit animation
@@ -219,6 +244,23 @@ public class EnemyBehavior : MonoBehaviour
         {
             //Animator trigger
             animator.SetTrigger("Hit");
+        }
+    }
+    private void Shoot()
+    {
+        animator.SetTrigger("Attack");
+        //Loop the transforms
+        foreach(Transform t in muzzlePoints)
+        {
+            //Make the rotation and direction
+            Vector2 dir = ((Vector2)Player.position - (Vector2)t.position).normalized;
+            float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+            //Create the bullet at muzzle
+            GameObject bullet = Instantiate(bulletPrefab, t.position, Quaternion.Euler(0f, 0f, angle));
+            //Set its damage to damage
+            bullet.GetComponent<EnemyBullet>().damage = damage;
+            //Velocity is to bullet speed
+            bullet.GetComponent<Rigidbody2D>().linearVelocity = dir * bulletSpeed;
         }
     }
 }

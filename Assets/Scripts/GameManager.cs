@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 
 //This manages: Prefabs to drop on Enemies
@@ -36,6 +37,11 @@ public class GameManager : MonoBehaviour
     private PointsBehavior points;
     private PlayerBehaviors playerScript;
     private FlowField flowField;
+    //Serialize a Button for Ready
+    [SerializeField]
+    private GameObject readyButton;
+    [SerializeField]
+    private TMP_Text roundLabel;
 
     //Private formula for the budget, changes per wave;
     private float budgetIncreasePerWave;
@@ -68,6 +74,12 @@ public class GameManager : MonoBehaviour
         while(true)
         {
             //Yield until Player is READY, using a delegate
+            if(readyButton != null)
+            {
+                readyButton.SetActive(true);
+                roundLabel.enabled = true;
+                roundLabel.SetText("Round Number: " + roundNumber);
+            }
             yield return new WaitUntil(() => isPlayerReady);
             //Flip for next round
             isPlayerReady = false;
@@ -86,6 +98,8 @@ public class GameManager : MonoBehaviour
             }
             float remainingBudget = budgetPoints;
             //Switch case on wave for our spawner
+            //Debug on different waves
+            //Debug.Log($"Wave {roundNumber}: {wave}");
             switch (wave)
             {
                 case waveTypes.TrashOverwhelm:
@@ -175,7 +189,13 @@ public class GameManager : MonoBehaviour
     //Public helper for player method
     public void ReadyUp()
     {
-        isPlayerReady = true;   
+        isPlayerReady = true;
+        //Null-check the button, turn it off
+        if(readyButton != null)
+        {
+            readyButton.SetActive(false);
+            roundLabel.enabled = false;
+        }
     }
 
     private void SpawnEnemy(EnemyData data, Transform player, PlayerBehaviors playerScript, PointsBehavior points, FlowField flowField)

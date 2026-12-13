@@ -30,7 +30,7 @@ public class PlayerBehaviors : MonoBehaviour
     private float StaminaRegen = 10f;
     private float countdown;
     private bool validMove;
-    private bool playerisDead;
+    public bool playerisDead;
     public GameObject ItemShop;
     private float deathTimer = 5.0f;
     private float knockoutTimer = 3.0f;
@@ -48,7 +48,7 @@ public class PlayerBehaviors : MonoBehaviour
     void Start()
     {
         lives = 3;
-        health = 80;
+        health = 100;
         maxhealth = 100;
         armor = 0; //Player should not spawn with armor
         maxarmor = 50;

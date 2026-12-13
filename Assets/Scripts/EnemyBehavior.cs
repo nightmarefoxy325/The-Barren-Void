@@ -77,7 +77,7 @@ public class EnemyBehavior : MonoBehaviour
         {
             cd -= Time.fixedDeltaTime;
         }
-        if (!playerscript.inSafeZone)
+        if (!playerscript.inSafeZone &&!playerscript.playerisDead)
         {
             TargetPlayer();
         }
@@ -176,42 +176,45 @@ public class EnemyBehavior : MonoBehaviour
         {
             return;
         }
-        if (collision.gameObject.CompareTag("Player"))
+        if (!playerscript.playerisDead)
         {
-            if (cd > 0)
+            if (collision.gameObject.CompareTag("Player"))
             {
-                //cd -= Time.fixedDeltaTime; Called in FixedUpdate {DS}
-                return;
-            }
+                if (cd > 0)
+                {
+                    //cd -= Time.fixedDeltaTime; Called in FixedUpdate {DS}
+                    return;
+                }
 
-            //Debug.Log("Player Has been Hit!");S
-            if (playerscript != null)
-            {
-                animator.SetTrigger("Attack");
-                if(!isRanged && shootClip != null)
+                //Debug.Log("Player Has been Hit!");S
+                if (playerscript != null)
                 {
-                    //Play shootClip (melee)
-                    sounds.PlayOneShot(shootClip);
-                }
-                if (playerscript.armor!=0)
-                {
-                    playerscript.armor -= damage;
-                    if (playerscript.armor<=0)
+                    animator.SetTrigger("Attack");
+                    if (!isRanged && shootClip != null)
                     {
-                        playerscript.armor = 0;
+                        //Play shootClip (melee)
+                        sounds.PlayOneShot(shootClip);
                     }
-                }
-                else
-                {
-                    playerscript.health -= damage;
-                    if (playerscript.health<=0)
+                    if (playerscript.armor != 0)
                     {
-                        playerscript.health = 0;
+                        playerscript.armor -= damage;
+                        if (playerscript.armor <= 0)
+                        {
+                            playerscript.armor = 0;
+                        }
                     }
+                    else
+                    {
+                        playerscript.health -= damage;
+                        if (playerscript.health <= 0)
+                        {
+                            playerscript.health = 0;
+                        }
+                    }
+
                 }
-                
+                cd = attackRate;
             }
-            cd = attackRate;
         }
     }
     private bool CanSeePlayer()

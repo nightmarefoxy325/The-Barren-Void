@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -9,11 +10,16 @@ public class TurretScript : MonoBehaviour
     public GameObject Bullet;
     private float timer = 0f;
     SpriteRenderer turretSprite;
+    private List<GameObject> enemiesInRange = new List<GameObject>();
 
+    private AudioSource sounds;
+    [SerializeField]
+    public AudioClip lightclip;
     void Start()
     {
         health = 70;
         turretSprite = GetComponent<SpriteRenderer>();
+        sounds = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -26,6 +32,10 @@ public class TurretScript : MonoBehaviour
         if (timer>0f)
         {
             timer -= Time.deltaTime;
+        }
+        if (TargetedEnemy==null)
+        {
+            TargetEnemies();
         }
         if (TargetedEnemy!=null)
         {
@@ -46,20 +56,33 @@ public class TurretScript : MonoBehaviour
     }
     private void TargetEnemies()
     {
-
+        enemiesInRange.RemoveAll(enemy => enemy == null);
+        if (enemiesInRange.Count > 0)
+        {
+            TargetedEnemy = enemiesInRange[0];
+        }
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (TargetedEnemy == null && collision.gameObject.CompareTag("Enemy"))
+        if (collision.gameObject.CompareTag("Enemy") && !enemiesInRange.Contains(collision.gameObject))
         {
-            TargetedEnemy = collision.gameObject;
+            enemiesInRange.Add(collision.gameObject);
+            if (TargetedEnemy == null)
+            {
+                TargetedEnemy = enemiesInRange[0];
+            }
         }
     }
     private void OnTriggerExit2D(Collider2D collision)
     {
-        if (collision.gameObject==TargetedEnemy)
+        if (collision.gameObject.CompareTag("Enemy"))
         {
-            TargetedEnemy = null;
+            enemiesInRange.Remove(collision.gameObject);
+            if (collision.gameObject == TargetedEnemy)
+            {
+                TargetedEnemy = null;
+                TargetEnemies();
+            }
         }
     }
     private void TurretShoot()
@@ -80,6 +103,7 @@ public class TurretScript : MonoBehaviour
             {
                 bulletRb.linearVelocity = direction * 14f;
             }
+            sounds.PlayOneShot(lightclip);
         }
     }
 }

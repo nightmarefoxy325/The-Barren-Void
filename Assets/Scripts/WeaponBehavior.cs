@@ -2,8 +2,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
-using UnityEngine.UIElements;
-
+using UnityEngine.UI;
 public class WeaponBehavior : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -56,7 +55,34 @@ public class WeaponBehavior : MonoBehaviour
     public Sprite Rocket; //Since rocket has similar attributes to bullet, we will just change the image and apply the code here instead
     public GameObject SpawnRef;
     PlayerBehaviors playerscript;
+    private AudioSource sounds;
+    [SerializeField]
+    public AudioClip lightclip;
+    [SerializeField]
+    private AudioClip heavyclip;
+    [SerializeField]
+    private AudioClip shotgunclip;
+    [SerializeField]
+    private AudioClip pistolclip;
+    [SerializeField]
+    private AudioClip mediumclip;
     public bool isrocket;
+
+    [SerializeField]
+    private Image WeaponHolder;
+
+    [SerializeField]
+    private Sprite Pistol;
+    [SerializeField]
+    private Sprite AssaultRifle;
+    [SerializeField]
+    private Sprite Shotgun;
+    [SerializeField]
+    private Sprite SMG;
+    [SerializeField]
+    private Sprite Sniper;
+    [SerializeField]
+    private Sprite RocketLauncher;
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
@@ -64,6 +90,7 @@ public class WeaponBehavior : MonoBehaviour
         playerSprite = player.GetComponent<SpriteRenderer>();
         points = FindFirstObjectByType<PointsBehavior>();
         weapons = new weaponfunctions[6];
+        sounds = GetComponent<AudioSource>();
         AddWeapon("Pistol", true, true, 1.2f, 40f, 10, "Bullet");
         playerscript = player.GetComponent<PlayerBehaviors>();
         curindex = 0;
@@ -141,6 +168,30 @@ public class WeaponBehavior : MonoBehaviour
                 }
             }
         }
+        if (weapons[curindex].weaponName=="Pistol")
+        {
+            WeaponHolder.sprite = Pistol;
+        }
+        else if (weapons[curindex].weaponName=="Assault Rifle")
+        {
+            WeaponHolder.sprite = AssaultRifle;
+        }
+        else if (weapons[curindex].weaponName=="Shotgun")
+        {
+            WeaponHolder.sprite = Shotgun;
+        }
+        else if (weapons[curindex].weaponName=="SMG")
+        {
+            WeaponHolder.sprite = SMG;
+        }
+        else if (weapons[curindex].weaponName=="Sniper Rifle")
+        {
+            WeaponHolder.sprite = Sniper;
+        }
+        else if (weapons[curindex].weaponName=="Rocket Launcher")
+        {
+            WeaponHolder.sprite = RocketLauncher;
+        }
     }
     public void AddWeapon(string wName, bool isavail, bool isGun, float timer, float damage, float speed, string GunType)
     {
@@ -156,7 +207,9 @@ public class WeaponBehavior : MonoBehaviour
     }
     private void Shoot(weaponfunctions ind) //ind=current index/current weapon equipped
     {
-        Vector2 direction = playerscript.facingdir;
+        //Vector2 direction = playerscript.facingdir;
+        Vector2 mouseWorldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        Vector2 direction = (mouseWorldPos - (Vector2)SpawnRef.transform.position).normalized;
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         if (Bullet==null)
         {
@@ -209,6 +262,26 @@ public class WeaponBehavior : MonoBehaviour
                     Bullet1RB.linearVelocity = finalDir1 * ind.BulletSpeed;
                     Bullet2RB.linearVelocity = finalDir2 * ind.BulletSpeed;
                 }
+            }
+            if (weapons[curindex].weaponName == "Pistol")
+            {
+                sounds.PlayOneShot(pistolclip);
+            }
+            else if (weapons[curindex].weaponName=="Shotgun")
+            {
+                sounds.PlayOneShot(shotgunclip);
+            }
+            else if (weapons[curindex].weaponName == "Assault Rifle")
+            {
+                sounds.PlayOneShot(mediumclip);
+            }
+            else if (weapons[curindex].weaponName == "SMG")
+            {
+                sounds.PlayOneShot(lightclip);
+            }
+            else if (weapons[curindex].weaponName == "Sniper Rifle")
+            {
+                sounds.PlayOneShot(heavyclip);
             }
         }
     }

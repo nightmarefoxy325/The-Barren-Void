@@ -74,6 +74,10 @@ public class PlayerBehaviors : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(Time.timeScale == 0f)
+        {
+            return;
+        }
         MovePlayer();
         HealthDisp.text = health.ToString("F0");
         StaminaDisp.text = stamina.ToString("F0");

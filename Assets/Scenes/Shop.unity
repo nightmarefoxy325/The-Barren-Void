@@ -393,6 +393,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2747693046126182709, guid: fc71c1f2bdaa9ce47b9b317202a8f320, type: 3}
+      propertyPath: m_ScaleFactor
+      value: 0.7
+      objectReference: {fileID: 0}
     - target: {fileID: 5766302429442585410, guid: fc71c1f2bdaa9ce47b9b317202a8f320, type: 3}
       propertyPath: m_Name
       value: ScriptHolder

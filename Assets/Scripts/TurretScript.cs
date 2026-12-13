@@ -20,6 +20,8 @@ public class TurretScript : MonoBehaviour
         health = 70;
         turretSprite = GetComponent<SpriteRenderer>();
         sounds = GetComponent<AudioSource>();
+        //Timer to destroy turret
+        Destroy(this.gameObject, 120f);
     }
 
     // Update is called once per frame
@@ -91,7 +93,7 @@ public class TurretScript : MonoBehaviour
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         if (Bullet == null)
         {
-            Debug.Log("ERROR, BULLET NOT FOUND");
+            ////Debug.Log("ERROR, BULLET NOT FOUND");
         }
         else
         {

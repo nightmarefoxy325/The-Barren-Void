@@ -57,6 +57,7 @@ public class GameManager : MonoBehaviour
     //           - Invasion (As many enemies, randomly from all spawns for invasionTimeMax)
 
     enum waveTypes { TrashOverwhelm, Normal, Invasion};
+    private waveTypes lastWave;
 
     //Grab player behaviors
     private void Awake()
@@ -78,7 +79,8 @@ public class GameManager : MonoBehaviour
             {
                 readyButton.SetActive(true);
                 roundLabel.enabled = true;
-                roundLabel.SetText("Round Number: " + roundNumber);
+                //Adjust + 1 for visual (since brutes use 0-index)
+                roundLabel.SetText("Round Number: " + (roundNumber + 1));
             }
             yield return new WaitUntil(() => isPlayerReady);
             //Flip for next round
@@ -90,12 +92,21 @@ public class GameManager : MonoBehaviour
             {
                 budgetPoints += budgetIncreasePerWave;
                 wave = (waveTypes)Random.Range(0, 3);
+                while(wave == lastWave)
+                {
+                    wave = (waveTypes)Random.Range(0, 3);
+                }
             }
             else
             {
                 //Wave 1, cannot have invasion
                  wave = (waveTypes)Random.Range(0, 2);
+                while(wave == lastWave)
+                {
+                    wave = (waveTypes)Random.Range(0, 2);
+                }
             }
+            lastWave = wave;
             float remainingBudget = budgetPoints;
             //Switch case on wave for our spawner
             //Debug on different waves
@@ -167,6 +178,7 @@ public class GameManager : MonoBehaviour
                     break;
 
             }
+            
             yield return new WaitUntil(() => activeEnemies <= 0);
         }
     }

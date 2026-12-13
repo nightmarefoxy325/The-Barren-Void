@@ -1,4 +1,3 @@
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -104,7 +103,8 @@ public class MenuScene : MonoBehaviour
         {
             float distToPlayer = 1.5f;
             Vector2 SpawnLoc= (Vector2)playerobject.transform.position + ((Vector2)playerobject.transform.right * distToPlayer);
-            GameObject LaserWall = Instantiate(Wall, SpawnLoc, Quaternion.identity);
+            //Swapped LaserWall to spawn facing player objects rotation
+            GameObject LaserWall = Instantiate(Wall, SpawnLoc, playerobject.transform.rotation);
             itemslots[i].btn.image.sprite = null;
             itemslots[i].hasbeenused = false;
             itemslots[i].id = 0;

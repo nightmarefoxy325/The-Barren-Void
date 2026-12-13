@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   enemyName: brute
   prefab: {fileID: 6272324232388432917, guid: 89a429e2a350b22498b6783208a9083c, type: 3}
-  spriteTint: {r: 0.5450981, g: 0, b: 0, a: 1}
-  scaleMultiplier: 1.5
-  maxHealth: 150
+  spriteTint: {r: 1, g: 0.91550636, b: 0, a: 1}
+  scaleMultiplier: 1.3
+  maxHealth: 250
   moveSpeed: 2.2
-  damage: 25
+  damage: 10
   attackRate: 0.8
   isRanged: 1
   spawnPointCost: 5

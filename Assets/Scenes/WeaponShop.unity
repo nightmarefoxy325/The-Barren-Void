@@ -298,6 +298,38 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1214884057617444676, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
+      propertyPath: weaponBTN1
+      value: 
+      objectReference: {fileID: 8076884979343539447}
+    - target: {fileID: 1214884057617444676, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
+      propertyPath: weaponBTN2
+      value: 
+      objectReference: {fileID: 8076884979343539446}
+    - target: {fileID: 1214884057617444676, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
+      propertyPath: weaponBTN3
+      value: 
+      objectReference: {fileID: 8076884979343539445}
+    - target: {fileID: 1214884057617444676, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
+      propertyPath: weaponBTN4
+      value: 
+      objectReference: {fileID: 8076884979343539444}
+    - target: {fileID: 1214884057617444676, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
+      propertyPath: weaponBTN5
+      value: 
+      objectReference: {fileID: 8076884979343539443}
+    - target: {fileID: 1273715654548873919, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1273715654548873919, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1273715654548873919, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3103544318175451146, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
       propertyPath: m_Name
       value: WeaponShop
@@ -305,6 +337,42 @@ PrefabInstance:
     - target: {fileID: 4232914217439340209, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
       propertyPath: m_LocalScale.x
       value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5050274737046712943, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5050274737046712943, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5050274737046712943, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5600107552405095074, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5600107552405095074, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5600107552405095074, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6787494625560630610, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6787494625560630610, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6787494625560630610, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.r
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8226085872002876638, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
       propertyPath: m_Sprite
@@ -350,11 +418,82 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8414987441084942382, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8414987441084942382, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8414987441084942382, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8955863337716623913, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
+      propertyPath: m_ScaleFactor
+      value: 0.7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
+--- !u!114 &8076884979343539443 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1273715654548873919, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
+  m_PrefabInstance: {fileID: 8076884979343539442}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &8076884979343539444 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5050274737046712943, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
+  m_PrefabInstance: {fileID: 8076884979343539442}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &8076884979343539445 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6787494625560630610, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
+  m_PrefabInstance: {fileID: 8076884979343539442}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &8076884979343539446 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8414987441084942382, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
+  m_PrefabInstance: {fileID: 8076884979343539442}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &8076884979343539447 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5600107552405095074, guid: 5c48ff37643e6834686c86f2bb5dda85, type: 3}
+  m_PrefabInstance: {fileID: 8076884979343539442}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

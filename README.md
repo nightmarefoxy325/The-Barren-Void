@@ -12,26 +12,36 @@ There they are, Aliens! And they won't stop invading until you are no more!
 ### CONTROLS
 
 - [WASD | Arrow Keys] Move Character
-- [L/R | Shift Key] Sprint
+- [L/R | Shift Key] Sprint (Only recharges when not moving)
 - [Left Click] Fire Current Weapon
 - [1 - 6] Swap Weapon (If Owned)
 - [M] Inventory
+- [P] Pause
 
 To place/use items from your inventory just click!
+
+### ITEMS & PLACEABLES
+
+- Medkit | Health & Stamina + 50
+- Battery | Weapon Overcharge for 6 seconds
+- Hammer | Build a Laser Wall for 60 seconds
+- Welder | Increase Player's armor by +50 if not maxed [Max is 50]
+- Turret | Spawns a turret that fires at Enemies for 120 seconds
 
 ---
 
 #### CREDITS
 
 - **Tyler Markavich**
-  - Player functions, weapons
-  - shop's menu, safe zone, items + inventory
+  - Player functions & weapons
+  - Shop's menu, safe zone, items + inventory
   - Player sprite + animation
 
 - **David Sargent**
-  - Enemy Functions, wave spawning, map layout
-  - environment & enemy sprites + animations
+  - Enemy Functions & weapons, wave spawning, map layout
+  - Environment & enemy sprites + animations
   - UI/menus and audio
+  - Build release + final QoL assembly (Pause Menu, Powerup Timers)
 
 ---
 

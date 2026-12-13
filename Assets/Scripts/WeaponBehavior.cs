@@ -104,17 +104,21 @@ public class WeaponBehavior : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (Time.timeScale == 0f)
+        {
+            return;
+        }
         //Check script and CanAct bool, to prevent shooting in death
-        if(playerscript != null && !playerscript.CanAct)
+        if (playerscript != null && !playerscript.CanAct)
         {
             return;
         }
         //UpdateSwordPosition();
-        if (Input.GetKeyDown(KeyCode.E))
-        {
-            SwitchWeapon();
-            Debug.Log("Total Cells: " + curindex);
-        }
+        //if (Input.GetKeyDown(KeyCode.E))
+        //{
+        //    SwitchWeapon();
+        //    //Debug.Log("Total Cells: " + curindex);
+        //}
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
             EquipWeapon(0);
@@ -213,7 +217,7 @@ public class WeaponBehavior : MonoBehaviour
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         if (Bullet==null)
         {
-            Debug.Log("ERROR, BULLET NOT FOUND");
+            ////Debug.Log("ERROR, BULLET NOT FOUND");
         }
         else
         {
@@ -305,6 +309,6 @@ public class WeaponBehavior : MonoBehaviour
             return;
         }
         curindex = index;
-        Debug.Log("Equipped: " + weapons[index].weaponName);
+        ////Debug.Log("Equipped: " + weapons[index].weaponName);
     }
 }

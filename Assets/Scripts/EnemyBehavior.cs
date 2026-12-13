@@ -63,7 +63,7 @@ public class EnemyBehavior : MonoBehaviour
         enemyCollider = GetComponent<Collider2D>();
         EnemySprite = GetComponent<SpriteRenderer>();
         sounds = GetComponent<AudioSource>();
-        //Debug.Log(wallLayer.value);
+        ////Debug.Log(wallLayer.value);
     }
     // Swapped to FixedUpdate so colliders won't stutter on walls
     void FixedUpdate()
@@ -83,7 +83,7 @@ public class EnemyBehavior : MonoBehaviour
         }
         else if (playerscript.inSafeZone)
         {
-
+            rb.linearVelocity = Vector2.zero;
         }
     }
     public void Initialize(EnemyData data, Transform player, PlayerBehaviors pS, PointsBehavior p, FlowField fF)
@@ -135,8 +135,8 @@ public class EnemyBehavior : MonoBehaviour
             {
                 Target = (Vector2)Player.position + flankOffset * attackRange;
             }
-            Vector2 moveTarget = Vector2.MoveTowards(rb.position, Target, MoveSpeed * Time.fixedDeltaTime);
-            rb.MovePosition(moveTarget);
+            Vector2 moveDir = (Target - rb.position).normalized;
+            rb.linearVelocity = moveDir * MoveSpeed;
         }
         else
         {
@@ -146,7 +146,7 @@ public class EnemyBehavior : MonoBehaviour
                 if(moveDir != Vector2.zero)
                 {
                     Vector2 nextPos = rb.position + moveDir * MoveSpeed * Time.fixedDeltaTime;
-                    rb.MovePosition(nextPos);
+                    rb.linearVelocity = moveDir * MoveSpeed;
                 }
             }
         }
@@ -162,6 +162,7 @@ public class EnemyBehavior : MonoBehaviour
         {
             points.points += PointsOnKill;
         }
+        animator.ResetTrigger("Hit");
         animator.SetTrigger("Die");
         OnEnemyDied?.Invoke();
         //Call the death sound on point of death
@@ -186,7 +187,7 @@ public class EnemyBehavior : MonoBehaviour
                     return;
                 }
 
-                //Debug.Log("Player Has been Hit!");S
+                ////Debug.Log("Player Has been Hit!");S
                 if (playerscript != null)
                 {
                     animator.SetTrigger("Attack");
@@ -220,7 +221,7 @@ public class EnemyBehavior : MonoBehaviour
     private bool CanSeePlayer()
     {
         //Check if can see player, using wall layer and player
-         hit = Physics2D.CircleCast(rb.position, 0.35f, (Player.position - (Vector3)rb.position).normalized, Vector2.Distance(rb.position, Player.position), wallLayer);
+         hit = Physics2D.CircleCast(rb.position, 0.55f, (Player.position - (Vector3)rb.position).normalized, Vector2.Distance(rb.position, Player.position), wallLayer);
         bool CanSee = hit.collider == null;
         if(CanSee)
         {

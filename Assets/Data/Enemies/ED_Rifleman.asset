@@ -15,10 +15,10 @@ MonoBehaviour:
   enemyName: rifleAlien
   prefab: {fileID: 6272324232388432917, guid: ff74fdefd00d46c43a8149fc4dc8b666, type: 3}
   spriteTint: {r: 1, g: 0.3882353, b: 0.2784314, a: 1}
-  scaleMultiplier: 1
+  scaleMultiplier: 1.1
   maxHealth: 100
   moveSpeed: 2.8
-  damage: 15
+  damage: 10
   attackRate: 1.2
   isRanged: 1
   spawnPointCost: 1

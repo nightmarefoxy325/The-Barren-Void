@@ -571,6 +571,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ScriptHolder
       objectReference: {fileID: 0}
+    - target: {fileID: 9091911614523995737, guid: 732e5e726cc544948b09af6ed5a0480f, type: 3}
+      propertyPath: m_ScaleFactor
+      value: 0.7
+      objectReference: {fileID: 0}
     - target: {fileID: 9115627833462302402, guid: 732e5e726cc544948b09af6ed5a0480f, type: 3}
       propertyPath: m_SizeDelta.x
       value: 113.959
